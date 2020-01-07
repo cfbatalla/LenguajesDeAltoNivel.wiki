@@ -174,19 +174,17 @@ aqui vas a colocar escenario demostrativo en PG donde se hagan validaciones que 
 ##### 7.1.1.2 Constraint:
 
 especificacion tecnica de la creacion de la tabla y su constraint:
-
-<pre> CREATE TABLE tb_user (
- id serial PRIMARY KEY
- ,deleted SMALLINT
- ,suspended SMALLINT
- ,username VARCHAR(30)
- ,firstname VARCHAR(100) not null
- ,lastname VARCHAR(100) not null
- ,email VARCHAR(100)
- ,CHECK (deleted <1)
- ,CHECK (suspended <1)
- );
- </pre>
+`CREATE TABLE tb_user (
+          id serial PRIMARY KEY
+          ,deleted SMALLINT 
+          ,suspended SMALLINT
+          ,username VARCHAR(30)
+          ,firstname VARCHAR(100) not null
+          ,lastname VARCHAR(100) not null
+          ,email VARCHAR(100)
+          ,CHECK (deleted <1)
+          ,CHECK (suspended <1)  
+        );`
 
 ##### 7.1.1.3 Trigger:
 
