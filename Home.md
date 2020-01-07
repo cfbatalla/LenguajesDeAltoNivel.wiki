@@ -174,7 +174,8 @@ aqui vas a colocar escenario demostrativo en PG donde se hagan validaciones que 
 ##### 7.1.1.2 Constraint:
 
 especificacion tecnica de la creacion de la tabla y su constraint:
-`CREATE TABLE tb_user (
+```sql
+CREATE TABLE tb_user (
           id serial PRIMARY KEY
           ,deleted SMALLINT 
           ,suspended SMALLINT
@@ -184,7 +185,9 @@ especificacion tecnica de la creacion de la tabla y su constraint:
           ,email VARCHAR(100)
           ,CHECK (deleted <1)
           ,CHECK (suspended <1)  
-        );`
+        );
+```
+
 
 ##### 7.1.1.3 Trigger:
 
