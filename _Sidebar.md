@@ -1,18 +1,18 @@
-# Overview
+# Objetivos Generales
 ### [Quick start](Quick-start)	 
 
  [Examples](Examples)	
 
  [Features](Features)	
 
-# Test Design	
+# Objetivos Específicos
  [Interfaces](Interfaces)	
 
  [XML specification](XML-specification)	
 
  [Test_create tool](Test_create-tool)	
 
-# Running a test	
+# Integrantes	
  [Local test](Local-test)	
 
  [Remote test](Remote-test)	
@@ -21,9 +21,27 @@
 
  [Sample rate](Sample-rate)	
 
-# Other	
+# Conceptos
  [Analysis and diagnostics](Analysis-and-diagnostics)	
 
  [Troubleshooting](Troubleshooting)
+
+# Consideraciones
+# Caso 1
+## Escenario
+## Modelo
+## Vista
+## Controlador
+# Caso 2
+## Escenario
+## Modelo
+## Vista
+## Controlador
+# Caso 3
+## Escenario
+## Modelo
+## Vista
+## Controlador
+
 
   
