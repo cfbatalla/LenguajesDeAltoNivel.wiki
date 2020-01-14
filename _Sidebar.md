@@ -1,16 +1,12 @@
-# Objetivos Generales
-### [Quick start](Quick-start)	 
+# Objetivos 
+## Objetivos Generales
+* Proveer al DCyT metodologÃ­a para el desarrollo de aplicaciones web en la arquitectura MVC
 
- [Examples](Examples)	
 
- [Features](Features)	
 
-# Objetivos Específicos
- [Interfaces](Interfaces)	
-
- [XML specification](XML-specification)	
-
- [Test_create tool](Test_create-tool)	
+## Objetivos Específicos
+ * Listar las etapas y procedimientos necesarios para la ejecución exitosa de un proyecto de desarrollo web con metodología OOP.
+* Listar los instrumentos necesarios para el apoyo en c/u de las etapas del punto anterior.
 
 # Integrantes	
  [Local test](Local-test)	
