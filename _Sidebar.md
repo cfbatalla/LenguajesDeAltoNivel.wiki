@@ -7,4 +7,5 @@
 * IDE
 * DBMS
 * Framework
+* Django
 * [MVC](MVC)
