@@ -1,4 +1,4 @@
-[Examples](Home)
+[Principal](Home)
 * Justificación
 * Introducción
 * Autores
