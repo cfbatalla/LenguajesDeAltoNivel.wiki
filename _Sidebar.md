@@ -2,7 +2,7 @@
 * [Justificación](Justificacion)
 * [Objetivos](Objetivos)
 * Introducción
-* Autores
+* [Autores](Autores)
 * Modelo-Vista-Controlador
 * Base de datos
 * IDE
