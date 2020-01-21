@@ -6,6 +6,5 @@
 * Base de datos
 * IDE
 * DBMS
-* Framework
-* Django
+* [Framework](Framework)
 * [MVC](MVC)
