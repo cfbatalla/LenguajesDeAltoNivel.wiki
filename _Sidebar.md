@@ -3,7 +3,9 @@
 * [Objetivos](Objetivos)
 * [Autores](Autores)
 * [Conceptos](Conceptos)
-** Prueba 1
+
+***
+
 * [Modelo-Vista-Controlador](MVC)
 * [Django](Django)
 * Base de datos
