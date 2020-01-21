@@ -1,5 +1,6 @@
-**Caso de Estudio I - SisControlDeEstudios**  
-Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el contexto, podrán tener la condición de alumnos y/o profesores. El contexto será la materia en la que dicho usuario estara relacionado. Esta entidad estara representada en el sistema y tendrá las propiedades y los estados de un aula real. El backend de dicho sistema será una API desarrollada en Nodejs.
+**Caso de Estudio I**  
+## SisControlDeEstudios
+Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el contexto, podrán tener la condición de alumnos y/o profesores. El contexto será la materia en la que dicho usuario estara relacionado. Esta entidad estara representada en el sistema y tendrá las propiedades y los estados de un aula real. El backend de dicho sistema será una aplicación sobre el patrón desarrollada en Nodejs.
 
 <section id="6 Escenario">
 
@@ -41,7 +42,7 @@ Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el
 ###  Modelo
 
 <section>
-
+</section>
 ###  Base de Datos
 
 aqui van las consideraciones al escoger un db. Como se ajusta al mvc
