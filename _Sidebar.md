@@ -1,5 +1,6 @@
 [Principal](Home)
 * [Justificación](Justificacion)
+* [Objetivos](Objetivos)
 * Introducción
 * Autores
 * Modelo-Vista-Controlador
