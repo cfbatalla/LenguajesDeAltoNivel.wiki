@@ -42,7 +42,43 @@ Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el
 
 ### Modelo
 
-### Base de Datos
+```js
+const conexion = require("../conexion")
+module.exports = {
+    async insertar(nombre, apellido) {
+        let resultados = await conexion.query(`insert into tb_user
+        (username
+        ,firstname
+        ,lastname
+        ,email)
+        values
+        ($1, $2,$3,$4)`, [username, firstname, lastname, email]);
+        return resultados;
+    },
+    async obtener() {
+        const resultados = await conexion.query("select id, firstname, lastname from tb_user");
+        return resultados.rows;
+    },
+    async obtenerPorId(id) {
+        const resultados = await conexion.query(`select id, firstname, lastname from tb_user where id = $1`, [id]);
+        return resultados.rows[0];
+    },
+    async actualizar(id, nombre, apellido) {
+        const resultados = conexion.query(`update tb_user
+        set firstname = $1,
+        lastname = $2,
+        where id = $3`, [firstname, lastname, id]);
+        return resultados;
+    },
+    async eliminar(id) {
+        const resultados = conexion.query(`delete from tb_user where id = $1`, [id]);
+        return resultados;
+    },
+}
+```
+
+
+#### Base de Datos
 
 aqui van las consideraciones al escoger un db. Como se ajusta al mvc
 
@@ -173,143 +209,112 @@ aqui van las consideraciones al escoger un db. Como se ajusta al mvc
 ```
 
 </section>
-### Implementación del Router
-Toda aplicación web necesita un componente que acute como acceso frontal y acepte queries, analize los parametros de la petición y decida cual modulo de nuestro sistema va a servir como resultado. Es decir, determina que datos deben ser entregados según la ruta de entrada.
-El archivo Router.js exporta dos métodos; 
-add registra las rutas aceptando como parámetros una ruta y una función handler, que es la que será llamada si es igual a la ruta.
-y check 
 
+### Controlador
 ```js
-module.exports = function () {
-  return {
-    routes: []
-    , root: '/'
-    , getFragment: function () {
-      var fragment = '';
-      fragment = this.clearSlashes(decodeURI(location.pathname + location.search));
-      fragment = fragment.replace(/\?(.*)$/, '');
-      fragment = this.root != '/' ? fragment.replace(this.root, '') : fragment;
-      return this.clearSlashes(fragment);
+const express = require('express');
+const router = express.Router();
+
+const usuariosModel = require("../models/usuarios");
+
+router.get('/', function (req, res, next) {
+    usuariosModel
+        .obtener()
+        .then(usuarios => {
+            res.render("usuarios/ver", {
+                usuarios: usuarios,
+            });
+        })
+        .catch(err => {
+            return res.status(500).send("Error obteniendo usuarios");
+        });
+
+});
+router.get('/agregar', function (req, res, next) {
+    res.render("usuarios/agregar");
+});
+router.post('/insertar', function (req, res, next) {
+
+    const { firstname, lastname } = req.body;
+    if (!firstname || !lastname) {
+        return res.status(500).send("No hay firstname o lastname");
     }
-    , clearSlashes: function (path) {
-      return path.toString().replace(/\/$/, '').replace(/^\//, '');
-    }
-    , add: function (re, handler) {
-      if (typeof re == 'function') {
-        handler = re;
-        re = '';
-      }
-      this.routes.push({ re: re, handler: handler });
-      return this;
-    }
-    , check: function (f, params) {
-      var fragment = typeof f !== 'undefined' ? f.replace(/^\//, '') : this.getFragment(), vars;
-      for (var i = 0; i < this.routes.length; i++) {
-        var match, re = this.routes[i].re;
-        re = re.replace(/^\//, '');
-        var vars = re.match(/:[^\s/]+/g);
-        var r = new RegExp('^' + re.replace(/:[^\s/]+/g, '([\\w-]+)'));
-        match = fragment.match(r);
-        if (match) {
-          match.shift();
-          var matchObj = {};
-          if (vars) {
-            for (var j = 0; j < vars.length; j++) {
-              var v = vars[j];
-              matchObj[v.substr(1, v.length)] = match[j];
+
+    usuariosModel
+        .insertar(firstname, lastname)
+        .then(idUsuarioInsertado => {
+            res.redirect("/usuarios");
+        })
+        .catch(err => {
+            return res.status(500).send("Error insertando usuario");
+        });
+});
+router.get('/eliminar/:id', function (req, res, next) {
+    usuariosModel
+        .eliminar(req.params.id)
+        .then(() => {
+            res.redirect("/usuarios");
+        })
+        .catch(err => {
+            return res.status(500).send("Error eliminando");
+        });
+});
+router.get('/editar/:id', function (req, res, next) {
+    usuariosModel
+        .obtenerPorId(req.params.id)
+        .then(usuario => {
+            if (usuario) {
+                res.render("usuarios/editar", {
+                    usuario: usuario,
+                });
+            } else {
+                return res.status(500).send("No existe usuario con ese id");
             }
-          }
-          this.routes[i].handler.apply({}, (params || []).concat([matchObj]));
-          return this;
-        }
-      }
-      return false;
-    }
-    , listen: function () {
-      var self = this;
-      var current = self.getFragment();
-      var fn = function () {
-        if (current !== self.getFragment()) {
-          current = self.getFragment();
-          self.check(current);
-        }
-      }
-      clearInterval(this.interval);
-      this.interval = setInterval(fn, 50);
-      return this;
-    }
-    , navigate: function (path) {
-      path = path ? path : '';
-      history.pushState(null, null, this.root + this.clearSlashes(path));
-      return this;
-    }
-  }
-};
-```
-
-
-### Implementando el acceso de entrada
-```js
-var Router = require('./lib/Router')();
-var Home = require('./controllers/Home');
-var currentPage;
-var body;
-
-var showPage = function (newPage) {
-  if (currentPage) currentPage.teardown();
-  currentPage = newPage;
-  body.innerHTML = '';
-  currentPage.render(body);
-}
-
-window.onload = function () {
-
-  body = document.querySelector('body');
-
-  Router
-    .add('home', function () {
-      var p = new Home();
-      showPage(p);
-    })
-    .add(function () {
-      Router.navigate('home');
-    })
-    .listen()
-    .check();
-}
-```
-### Definiendo el Controlador
-El rol del controlador es orquestar las páginas, es decir, es un empaquetador de paginas que gestiona los procesos que ocurren entre los subcomponentes.
-
-```js
-module.exports = Ractive.extend({
-    template: require('../../tpl/home'),
-    components: {
-        navigation: require('../views/Navigation'),
-        appfooter: require('../views/Footer')
-    },
-    onrender: function () {
-        console.log('render ejecutado');
-    }
+        })
+        .catch(err => {
+            return res.status(500).send("Error obteniendo usuario");
+        });
 });
-```
+router.post('/actualizar/', function (req, res, next) {
 
-### Definiendo las Vistas
-/SisControlDeEstudios/frontend/js/views/navigation.js
-```js
-module.exports = Ractive.extend({
-  template: require('../../tpl/navigation')
+    const { id, firstname, lastname } = req.body;
+    if (!firstname || !lastname || !id) {
+        return res.status(500).send("No hay suficientes datos");
+    }
+    usuariosModel
+        .actualizar(id, firstname, lastname)
+        .then(() => {
+            res.redirect("/usuarios");
+        })
+        .catch(err => {
+            return res.status(500).send("Error actualizando el usuario");
+        });
 });
-```
-en la carpeta /SisControlDeEstudios/frontend/js/views/Footer.js
-```js
-var FooterModel = require('../models/Version');
 
-module.exports = Ractive.extend({
-  template: require('../../tpl/footer'),
-  onrender: function() {
-    var model = new FooterModel();
-    model.bindComponent(this).fetch();
-  }
-});
+module.exports = router;
+```
+### Vista
+
+```html
+<%- include("../header"); %>
+<div class="col-12">
+    <h1>Agregar usuario</h1>
+    <form method="post" action="/usuarios/insertar">
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input required id="nombre" placeholder="Nombre del usuario" class="form-control" type="text"
+                name="firstname">
+        </div>
+        <div class="form-group">
+            <label for="lastname">Apellido</label>
+            <input required id="lastname" placeholder="apellido del usuario" class="form-control" type="number"
+                name="lastname">
+        </div>
+        <div class="form-group">
+            <button class="btn btn-success">Guardar</button>
+            &nbsp;<a href="/usuarios" class="btn btn-primary">Volver</a>
+        </div>
+    </form>
+</div>
+<%- include("../footer"); %>
 ```
