@@ -1,46 +1,5 @@
 # **Manual de Ingeniería de Software en la aplicación de la arquitectura MVC para el Desarrollo de Aplicaciones Web**
 
-
-
-<section>
-
-## 4 Conceptos
-
-### IDEs:
-
-Entorno de Desarrollo Integrado, por sus siglas en inglés, es una aplicación que proporciona servicios que permiten facilitar el trabajo de desarrollo de software.  
-Usualmente el IDE consiste en un editor de código fuente, un compilador (o intérprete) y un depurador. Muchos IDE modernos cuentan también con un navegador de clases, buscador de objetos y un diagrama de jerarquía de clases, para desarrollo POO. Fuente: Wikipedia
-
-### Frontend:
-
-Es la parte de un sitio web que interactúa con los usuarios, por eso se dice que está del lado del cliente. Fuente: Platzi.com
-
-### Backend:
-
- es la parte que se conecta con la base de datos y el servidor que utiliza dicho sitio web, esto es invisible para el usuario y allí decimos que funciona del lado del servidor. Fuente: Platzi.
-
-### An Object-Oriented Architectural Pattern
-
-### The Client-Server Architectural Pattern
-
-### Dominio:
-
-### DBMS:
-
-Un sistema manejador de bases de datos o DataBase Management System (DBMS) son aplicaciones cuya función es servir de interfaz entre la base de datos, el usuario y las distintas aplicaciones utilizadas. Fuente: Clases
-
-</section>
-
-<section>
-
-## 5 Consideraciones
-
-aqui debe ir la definicion del lenguaje: Ingles
-
-11/22/19, 09:03 *QUIERE DECIR* que todas las variables y entidades dentro de la codificación se definen *EN INGLÉS*
-
-</section>
-
 <section>
 
 ## 6 Escenario
