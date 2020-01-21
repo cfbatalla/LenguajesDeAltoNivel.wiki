@@ -2,7 +2,7 @@
 
 <div align='center'>  
 
-![fsdf](https://user-images.githubusercontent.com/12601431/72819533-d27b6900-3c43-11ea-960d-3226a70b9ff3.jpg)
+![logo_dcyt](https://user-images.githubusercontent.com/12601431/72819533-d27b6900-3c43-11ea-960d-3226a70b9ff3.jpg)
 
 
 
