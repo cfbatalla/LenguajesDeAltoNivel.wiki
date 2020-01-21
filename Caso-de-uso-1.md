@@ -1,8 +1,48 @@
-## 7 Modelo
+**Caso de Estudio I**  
+Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el contexto, podrán tener la condición de alumnos y/o profesores. El contexto será la materia en la que dicho usuario estara relacionado. Esta entidad estara representada en el sistema y tendrá las propiedades y los estados de un aula real. El backend de dicho sistema será una API desarrollada en Nodejs.
+
+<section id="6 Escenario">
+
+### Reglas De Negocio
+
+<table class="table table-sm table-bordered table-striped">
+
+<tbody>
+
+<tr>
+
+<td>REGLAS DE NEGOCIO</td>
+
+<td>DESCRIPCIÓN</td>
+
+</tr>
+
+<tr>
+
+<td>Username:</td>
+
+<td>Solo se aceptarán caracteres numéricos correspodientes al nro. de cédula del usuario</td>
+
+</tr>
+
+<tr>
+
+<td>Correo electrónico:</td>
+
+<td>Solo se aceptarán dominios gmail y ucla.edu.ve</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+###  Modelo
 
 <section>
 
-### 7.1 DB
+###  Base de Datos
 
 aqui van las consideraciones al escoger un db. Como se ajusta al mvc
 
@@ -10,9 +50,9 @@ aqui van las consideraciones al escoger un db. Como se ajusta al mvc
 
 aqui vas a colocar escenario demostrativo en PG donde se hagan validaciones que preserven la integridad del modelo. Para esto, debes crear unas tablas y crear unos DOMAINS asociado a esas tablas, con algun sistema de control de estudio como cumlaude. debes incluir un MER de esas hipotetica DB para ilustrarlo mejor. Como en consideraciones, colocaste que el idioma es ingles, los nombres de las tablas seran en ingles.
 
-#### 7.1.1 Validaciones para proteger la Funcionalidad en el Modelo
+##### Validaciones para proteger la Funcionalidad en el Modelo
 
-##### 7.1.1.2 Constraint:
+######  Constraint:
 
 especificacion tecnica de la creacion de la tabla y su constraint:
 ```sql
@@ -30,16 +70,18 @@ CREATE TABLE tb_user (
 ```
 
 
-##### 7.1.1.3 Trigger:
+###### 7.1.1.3 Trigger:
 
 especificacion tecnica del trigger:
 
-<pre> CREATE TRIGGER trValidaCorreo
+```sql
+CREATE TRIGGER trValidaCorreo
  BEFORE INSERT ON tb_user
  FOR EACH ROW EXECUTE PROCEDURE validaCorreo();
- </pre>
+ ```
 
-<pre> CREATE OR REPLACE FUNCTION validaCorreo() RETURNS trigger AS $
+```sql
+CREATE OR REPLACE FUNCTION validaCorreo() RETURNS trigger AS $
  BEGIN
  IF NEW.email ~* '^[A-Za-z0-9._%-]+@gmail.com+/pre> OR NEW.email ~* '^[A-Za-z0-9._%-]+@ucla.edu.ve+/pre>
  THEN
@@ -48,19 +90,21 @@ especificacion tecnica del trigger:
  RETURN NEW;
  END;
  $ LANGUAGE plpgsql SECURITY DEFINER;
- </pre>
+ ```
 
-##### 7.1.1.4 Dominio:
+######  Dominio:
 
-<pre> CREATE EXTENSION citext;
+```sql
+ CREATE EXTENSION citext;
  CREATE DOMAIN **dm_email** AS citext
  CHECK(
  VALUE ~* '^[A-Za-z0-9._%-]+@gmail.com+/pre>
  OR ~* '^[A-Za-z0-9._%-]+@ucla.edu.ve+/pre>
  );
- </pre>
+```
 
-<pre> CREATE TABLE tb_user (
+```sql
+ CREATE TABLE tb_user (
  id serial primary key
  ,deleted smallint
  ,suspended smallint
@@ -69,20 +113,23 @@ especificacion tecnica del trigger:
  ,lastname varchar(100) not null
  ,email **dm_email**
  );
- </pre>
+```
 
-<pre> db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail.com'::**dm_email**;
+```sql
+db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail.com'::**dm_email**;
  dm_email
  --------------------------------
  lenguajesdealtonivel@gmail.com
  (1 row)
- </pre>
+```
 
-<pre> db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail'::**dm_email**;
+```sql
+ db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail'::**dm_email**;
  ERROR: value for domain **dm_email** violates check constraint "dm_email_check"
- </pre>
+```
 
-<pre> INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (
+```sql
+ INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (
  deleted
  ,suspended
  ,username
@@ -100,7 +147,7 @@ especificacion tecnica del trigger:
  ,'carlos@.com'
  );
  ERROR: value for domain **dm_email** violates check constraint "dm_email_check"
- </pre>
+```
 
 </section>
 
@@ -114,13 +161,14 @@ aqui van las consideraciones del framework
 
 aqui van las consideraciones al escoger un db. Como se ajusta al mvc
 
-<pre> const pg = require('pg')
+```
+ const pg = require('pg')
  const conString = "postgres://db_usr:pwd@serverName/db_lenguajesaltonivel_demo"
  pg.connect(conString, (err, client) => {
  client.query("SELECT * FROM tb_user", (err, res) => {
  //en res.rows esta el arreglo que contiene los regs. del query
  })
  })
- </pre>
+```
 
 </section>
