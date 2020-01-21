@@ -1,4 +1,5 @@
 ### Arquitectura Cliente-Servidor
+<p>Este patrón consiste en dos partes; un servidor y múltiples clientes. El componente del servidor proporcionará servicios a múltiples componentes del cliente. Los clientes solicitan servicios del servidor y el servidor proporciona servicios relevantes a esos clientes. Además, el servidor sigue escuchando las solicitudes de los clientes.</p>
 ### Paradigma Modelo-Vista-Controlador
 Paradigma de diseño/programación
 ### Framework
