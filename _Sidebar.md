@@ -12,7 +12,7 @@
    * [Backend](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#backend)
  
    * [Framework](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#framework)
-   * [Django](Django)
+      * [Django](Django)
 * Base de datos
 * IDE
 * DBMS
