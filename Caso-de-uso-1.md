@@ -70,7 +70,7 @@ CREATE TABLE tb_user (
 ```
 
 
-###### 7.1.1.3 Trigger:
+###### Trigger:
 
 especificacion tecnica del trigger:
 
@@ -153,7 +153,7 @@ db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail.com'::**dm_email
 
 <section>
 
-### 7.2 Framework
+### Framework
 
 aqui van las consideraciones del framework
 
