@@ -10,7 +10,11 @@
    * [FrontEnd](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#frontend)
  
    * [Backend](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#backend)
- 
+   
+   * [CVS](CVS)
+
+   * [Git](Git)
+
    * [Framework](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#framework)
       * [Django](Django)
    * [Ciclo DevOps](Ciclo DevOps)
