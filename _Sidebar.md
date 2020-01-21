@@ -1,5 +1,5 @@
 [Principal](Home)
-* [Justificación](Justificacion)
+* [Justificación](Justificación)
 * [Objetivos](Objetivos)
 * [Autores](Autores)
 * [Modelo-Vista-Controlador](MVC)
