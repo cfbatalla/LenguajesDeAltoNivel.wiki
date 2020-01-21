@@ -5,7 +5,7 @@
 * [Modelo-Vista-Controlador](MVC)
 * [Conceptos](Conceptos)
  
- * [Arquitectura Cliente - Servidor](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#arquitectura-cliente-servidor)
+   * [Arquitectura Cliente - Servidor](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#arquitectura-cliente-servidor)
  
    * [FrontEnd](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#frontend)
  
