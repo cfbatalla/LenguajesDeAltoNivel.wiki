@@ -96,11 +96,12 @@ CREATE OR REPLACE FUNCTION validaCorreo() RETURNS trigger AS $$
 
 ```sql
  CREATE EXTENSION citext;
- CREATE DOMAIN **dm_email** AS citext
- CHECK(
- VALUE ~* '^[A-Za-z0-9._%-]+@gmail.com+/pre>
- OR ~* '^[A-Za-z0-9._%-]+@ucla.edu.ve+/pre>
- );
+    
+        CREATE DOMAIN dm_email AS citext
+        CHECK(
+           VALUE ~* '^[A-Za-z0-9._%-]+@gmail.com+$' 
+           OR ~* '^[A-Za-z0-9._%-]+@ucla.edu.ve+$' 
+           );
 ```
 
 ```sql
@@ -161,7 +162,7 @@ aqui van las consideraciones del framework
 
 aqui van las consideraciones al escoger un db. Como se ajusta al mvc
 
-```
+```js
  const pg = require('pg')
  const conString = "postgres://db_usr:pwd@serverName/db_lenguajesaltonivel_demo"
  pg.connect(conString, (err, client) => {
