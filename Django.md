@@ -12,4 +12,7 @@
     El archivo latest_books.html es una plantilla HTML que describe el diseño de la página.
 </p>
 
-![MVC aplicado en Django](https://user-images.githubusercontent.com/59874907/72783265-61fd2980-3bfc-11ea-831e-9c3d6bd94dea.png)
+
+![MVC aplicado en Django](https://user-images.githubusercontent.com/12601431/72821277-add4c080-3c46-11ea-95c3-98ecb4a667f8.png)
+
+
