@@ -39,11 +39,10 @@ Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el
 </table>
 
 </section>
-###  Modelo
 
-<section>
-</section>
-###  Base de Datos
+### Modelo
+
+### Base de Datos
 
 aqui van las consideraciones al escoger un db. Como se ajusta al mvc
 
