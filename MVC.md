@@ -1,6 +1,4 @@
-MVC:
-
-Es un patrón de arquitectura de software orientado a la modularización y medularización, que originalmente define 3 capas:
+<p>Es un patrón de arquitectura de software orientado a la modularización y medularización, que originalmente define 3 capas:</p>
 
 <p>Modelo: Implementa la lógica de negocio, así, se encarga de los datos, ordenando, procesando, validando y realizando cualquier manipulación de los mismos.</p>
 
