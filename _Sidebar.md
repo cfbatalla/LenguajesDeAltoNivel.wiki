@@ -18,6 +18,6 @@
 * DBMS
 * [Framework](Framework)
 * 
-* Caso de uso 1
+* [Caso de uso 1](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#framework)
 * Caso de uso 2
 * Caso de uso 3
