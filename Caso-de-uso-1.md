@@ -1,4 +1,6 @@
 <p>Utilizando boostrap se crea un formulario para ingresar los datos, el mismo contiene validaciones inherentes al HTML</p>
+
+# Esto debe ser borrado
 `        <form class="form-signin">
          #   <img class="mb-4" src="https://getbootstrap.com/docs/4.3/assets/brand/bootstrap-solid.svg" alt="" width="72" height="72">
 
