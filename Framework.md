@@ -1,0 +1,8 @@
+> Un framework o marco de trabajo es un conjunto estandarizado de conceptos, prácticas y criterios para enfocar un tipo de problemática particular que sirve como referencia, para enfrentar y resolver nuevos problemas de índole similar.
+
+<p>En el caso del desarrollo de software, se habla de una estructura definida, compuesta de librerías que permiten agilizar o facilitar el proceso de desarrollo, proveyendo una estructura y metodología de trabajo bien definida.</p>
+
+<p>Hace tiempo los programadores, al enfrentarse siempre a los mismos problemas, decidieron crear soluciones definidas ( podríamos llamar estándar), para ciertos problemas, ya que por ejemplo, siempre que se va a realizar una página web con autenticación, debía hacerse una página de login, por mencionar una. Así se crearon los frameworks, soluciones que possen componentes listos para usarse y que facilitan el trabajo cada vez que se construye un nuevo sitio, sin la necesidad de crear todo línea por línea.</p>
+
+### Django
+<p>Es un Framework Back-End, esto es, del lado del servidor. Creado en python, es una interpretación ampliamente utilizada y aceptada del paradigma MVC, en el cual </p>
