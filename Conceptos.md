@@ -22,6 +22,7 @@ Usualmente el IDE consiste en un editor de código fuente, un compilador (o int�
 ### DBMS
 
 Un sistema manejador de bases de datos o DataBase Management System (DBMS) son aplicaciones cuya función es servir de interfaz entre la base de datos, el usuario y las distintas aplicaciones utilizadas.
+Un sistema manejador de bases de datos o DataBase Management System (DBMS) son aplicaciones cuya función es servir de interfaz entre la base de datos, el usuario y las distintas aplicaciones utilizadas. Fuente: Clases
 
 ### CVS
 
