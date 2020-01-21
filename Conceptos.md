@@ -4,9 +4,11 @@ Paradigma de diseño/programación
 ### Framework
 Entorno de trabajo
 ### Backend
-Lado del servidor
+
+ es la parte que se conecta con la base de datos y el servidor que utiliza dicho sitio web, esto es invisible para el usuario y allí decimos que funciona del lado del servidor.
 ### FrontEnd
-Lado del usuario
+
+Es la parte de un sitio web que interactúa con los usuarios, por eso se dice que está del lado del cliente.
 
 ### IDEs:
 
@@ -24,4 +26,13 @@ Un Sistema de Control de Versiones
  
 ### IDP
 ### Diccionario de Datos
-### 
+
+### An Object-Oriented Architectural Pattern
+
+### The Client-Server Architectural Pattern
+
+### Dominio:
+
+### DBMS:
+
+Un sistema manejador de bases de datos o DataBase Management System (DBMS) son aplicaciones cuya función es servir de interfaz entre la base de datos, el usuario y las distintas aplicaciones utilizadas.
