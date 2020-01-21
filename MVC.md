@@ -7,5 +7,3 @@
 <p>Vista: Es el conjunto de clases que se encargan de formatear y mostrar la información contenida en el modelo.</p>
 
 > Este paradigma fue introducido en los 70 por Tiygrv Reenskoug para enfrentar las necesidades que surgían en el desarrollo, ya que para el momento existía una gran mezcla de procesos, que daban origen a aquello conocido popularmente como “código espagueti”.
-
-![MVC aplicado en Django](https://user-images.githubusercontent.com/59874907/72783265-61fd2980-3bfc-11ea-831e-9c3d6bd94dea.png)
