@@ -29,7 +29,7 @@ Un Sistema de Control de Versiones
 
 ### An Object-Oriented Architectural Pattern
 
-### The Client-Server Architectural Pattern
+
 
 ### Dominio:
 
