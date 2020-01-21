@@ -1,7 +1,6 @@
 [Principal](Home)
 * [Justificación](Justificacion)
 * [Objetivos](Objetivos)
-* Introducción
 * [Autores](Autores)
 * [Conceptos](Conceptos)
 * [Modelo-Vista-Controlador](MVC)
