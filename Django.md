@@ -11,4 +11,4 @@
 <p>    El archivo urls.py especifica qué vista es llamada según el patrón URL. En este caso, la URL /latest/ será manejada por la función latest_books().
     El archivo latest_books.html es una plantilla HTML que describe el diseño de la página.
 </p>
-
+![MVC aplicado en Django](https://user-images.githubusercontent.com/59874907/72783265-61fd2980-3bfc-11ea-831e-9c3d6bd94dea.png)
