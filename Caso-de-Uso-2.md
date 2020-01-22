@@ -3,7 +3,7 @@
 
 ## Escenario
 
-Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el contexto, podrán tener la condición de alumnos y/o profesores. El contexto será la materia en la que dicho usuario estara relacionado. Esta entidad estara representada en el sistema y tendra las propiedades y los estados de un aula real. El backend de dicho sistema será una API desarrollada en Nodejs.
+<p>Se debe desarrollar un blog con autenticación de usuarios, el mismo permitirá hacer login con la dirección de correo y una contraseña elegida para tal fin.</p>
 
 ### Reglas De Negocio
 
@@ -23,15 +23,7 @@ Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el
 
 <td>Username:</td>
 
-<td>Solo se aceptarán caracteres numéricos correspodientes al nro. de cédula del usuario</td>
-
-</tr>
-
-<tr>
-
-<td>Correo electrónico:</td>
-
-<td>Solo se aceptarán dominios gmail y ucla.edu.ve</td>
+<td>Se aceptará usuario en formato correo@mail.com</td>
 
 </tr>
 
