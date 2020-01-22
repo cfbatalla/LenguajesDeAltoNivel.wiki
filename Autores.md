@@ -34,7 +34,7 @@
 
 <td>Ivan Puertas</td>
 
-<td>Ingeniero Electrónico mención control, trabajé en programación de PLC y sistemas SCADA. He sido docente de las siguientes cátedras: Sistemas de control, Laboratorio de Instrumentación Industrial, sistemas digitales I y II, y Electrónica. He trabajado también en el área de soporte técnico. Actualmente mi interés se centra en la elaboración de prototipos con la plataforma Arduino y en Phyton como lenguaje de desarrollo. Adicionalmente trabajo en otra área distinta de la ingeniería como docente Investigador en el área cultural, con una maestría en educación por parte de la Universidad Experimental Rómulo Gallegos, siendo facilitador y asesor en cursos de licenciatura y especialización.</td>
+<td>Ingeniero Electrónico mención control, trabajé en programación de PLC y sistemas SCADA. He sido docente de las siguientes cátedras: Sistemas de control, Laboratorio de Instrumentación Industrial, sistemas digitales I y II, y Electrónica. He trabajado también en el área de soporte técnico. Actualmente se centra en la elaboración de prototipos con la plataforma Arduino y en Phyton como lenguaje de desarrollo. Adicionalmente labora en otra área distinta de la ingeniería como docente Investigador en el área cultural, con una maestría en educación por parte de la Universidad Experimental Rómulo Gallegos, siendo facilitador y asesor en cursos de licenciatura y especialización.</td>
 
 </tr>
 
