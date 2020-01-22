@@ -33,9 +33,9 @@
 
 <tr>
 
-<td>Correo electrónico:</td>
+<td>Desarrollo Rápido</td>
 
-<td>Solo se aceptarán dominios gmail y ucla.edu.ve</td>
+<td>Desarrollo elegante</td>
 
 </tr>
 
