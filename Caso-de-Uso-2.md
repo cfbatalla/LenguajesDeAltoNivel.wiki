@@ -26,6 +26,13 @@
 <td>Se aceptará usuario en formato correo@mail.com</td>
 
 </tr>
+<tr>
+
+<td>Contraseña</td>
+
+<td>Debe tener máximo 10 caracteres y pueden ser alfanumericos</td>
+
+</tr>
 
 </tbody>
 
