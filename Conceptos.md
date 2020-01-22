@@ -27,17 +27,17 @@ Un sistema manejador de bases de datos o DataBase Management System (DBMS) son a
 
 ### CVS
 
-Un Sistema de Control de Versiones
- 
-### IDP
+<p> Concurrent Versions System o simplemente CVS, es una aplicación informática que implementa un sistema de control de versiones: mantiene el registro de todo el trabajo y los cambios en los ficheros, que forman un proyecto y permite que distintos desarrolladores colaboren. CVS se ha hecho popular en el mundo del software libre. </p>
+
+<p> CVS utiliza una arquitectura cliente-servidor: un servidor guarda la(s) versión(es) actual(es) del proyecto y su historial. Los clientes se conectan al servidor para sacar una copia completa del proyecto. Esto se hace para que eventualmente puedan trabajar con esa copia y más tarde ingresar sus cambios con comandos GNU.</p>
 ### Diccionario de Datos
 
-### An Object-Oriented Architectural Pattern
-
-
+<p>Es una forma que tienen los diseñadores de software para establecer convenciones con respecto a los datos que </p>
 
 ### Dominio:
 
+<p>Un dominio es un conjunto de posibles valores para un campo. Cuando un campo pertenece a un dominio se dice que está restringido a él, ya que no puede tomar valores fuera de los establecidos.</p>
+
 ### DBMS:
 
-Un sistema manejador de bases de datos o DataBase Management System (DBMS) son aplicaciones cuya función es servir de interfaz entre la base de datos, el usuario y las distintas aplicaciones utilizadas.
+<p>Un sistema manejador de bases de datos o DataBase Management System (DBMS) son aplicaciones cuya función es servir de interfaz entre la base de datos, el usuario y las distintas aplicaciones utilizadas.</p>
