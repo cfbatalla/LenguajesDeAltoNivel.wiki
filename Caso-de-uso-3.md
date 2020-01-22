@@ -1,8 +1,8 @@
 ### CobraFacilYa
 
 <p>En el siguiente caso de uso se presenta un ejemplo poporcionado por el profesor de la asignatura, en el cual </p>
-create table tbempresa 
-`(
+` create table tbempresa 
+(
   idemp                d_identificador ,
   nombre                      d_text80 ,
   alias                       d_text12 ,
@@ -19,4 +19,4 @@ create table tbempresa
   "password"                  d_text20 ,
   passwordconfirm             d_text20 ,
  constraint pk_tbempresa primary key (idemp)
-);`
+); `
