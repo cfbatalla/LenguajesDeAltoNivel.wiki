@@ -5,8 +5,6 @@
 
 Paradigma de diseño/programación que consiste en la separación en tres estructuras principales, una que maneja los datos (modelo), una que maneja como/cuales datos se verán (vista) y otra que se encarga de gestionar las peticiones entre toda el entorno (controlador). Puede verse ampliado [aquí](MVC)
 
-### Framework
-Entorno de trabajo
 ### Backend
 
  es la parte que se conecta con la base de datos y el servidor que utiliza dicho sitio web, esto es invisible para el usuario y allí decimos que funciona del lado del servidor.
