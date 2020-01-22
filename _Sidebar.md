@@ -20,6 +20,6 @@
    * [Ciclo DevOps](Ciclo DevOps)
 * [Framework](Framework)
 * [Caso de uso 1](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-uso-1)
-* [Caso de uso 2]()
-* [Caso de uso 3]()
+* [Caso de uso 2](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-uso-2)
+* [Caso de uso 3](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-uso-3)
 * [Bibliografía](Bibliografia)
