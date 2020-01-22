@@ -1,7 +1,7 @@
 ### CobraFacilYa
 
 <p>En el siguiente caso de uso se presenta un ejemplo poporcionado por el profesor de la asignatura, en el cual </p>
-` create table tbempresa 
+>  create table tbempresa 
 (
   idemp                d_identificador ,
   nombre                      d_text80 ,
