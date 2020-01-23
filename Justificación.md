@@ -1,4 +1,4 @@
-[Principal](Principal)>[Conceptos](Conceptos)
+[Principal](Home)>[Conceptos](Conceptos)
 <p>Con el avance de las técnicas y en las herramientas de desarrollo de software a lo largo de los años, han causado que para los ingenieros o arquitectos de software sea necesario permanecer en constante evolución en lo que a ello respecta. Surgen nuevas herramientas y paradigmas que permiten una mejor y más eficiente resolución de problemas.</p>
 
 <p>El Decanato de Ciencias y Tecnología de la Universidad no escapa a esta realidad, por lo que sus estudiantes deberán también adaptarse a las nuevas situaciones que se presentan en la vida organizacional.</p>
