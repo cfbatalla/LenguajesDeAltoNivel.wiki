@@ -1,4 +1,4 @@
-[Principal](Home)=>[Casos de Estudio](Casos-de-Estudio)==>[Caso de Estudio 1](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-Estudio-1)
+[Principal](Home)>[Casos de Estudio](Casos-de-Estudio)>[Caso de Estudio 1](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-Estudio-1)
 
 ## SisControlDeEstudios
 Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el contexto, podrán tener la condición de alumnos y/o profesores. El contexto será la materia en la que dicho usuario estara relacionado. Esta entidad estara representada en el sistema y tendrá las propiedades y los estados de un aula real. El backend de dicho sistema será una aplicación sobre el patrón desarrollada en Nodejs.
@@ -140,6 +140,22 @@ Hacemos una prueba final, con un query de inserción con datos que esten fuera d
  );
  ERROR: value for domain **dm_email** violates check constraint "dm_email_check"
 ```
+Definimos la función 'INSERTAR' a la que llamaremos desde Node.js.
+```sql
+CREATE PROCEDURE INSERTAR(username varchar(30), nombre varchar(100), apellido varchar(100), correo varchar(100))
+LANGUAGE SQL
+AS $$
+BEGIN
+INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (     
+            username
+            ,firstname
+            ,lastname
+            ,email
+            )
+            VALUES(username, nombre, apellido, correo)
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER; 
+```
 De esta forma, cerramos la inserción de valores a los definidos en la lógica de negocio y el diccionario de datos desde el Modelo en la Base de Datos.
 </section>
 Ahora, vamos a implementar el código en Node.js del Modelo.  Postgresql no es una Base de Datos con orientación a [Ojetos Object-Oriented Database - OODB](https://www.c-sharpcorner.com/article what-are-object-oriented-databases-and-their-advantages2/), pero podemos acercar el diseño del sistema  
@@ -149,14 +165,7 @@ a ese paradigma. Entonces, el Modelo ofrecerá los métodos necesarios para oper
 const conexion = require("../conexion")
 module.exports = {
     async insertar(username, nombre, apellido, correo) {
-        let resultados = await conexion.query(`INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (     
-            username
-            ,firstname
-            ,lastname
-            ,email
-            )
-            VALUES
-            ($1,$2,$3,$4)`, [username, nombre, apellido, correo]);
+        let resultados = await conexion.query(`CALL INSERTAR($1,$2,$3,$4);`,[username, nombre, apellido, correo]);
         return resultados;
     }
     , async obtener() {
@@ -182,6 +191,17 @@ module.exports = {
 </section>
 
 ### Controlador
+metodos get post
+express como enrutador
+
+El controlador accede a los métodos del Modelo a través de usuariosModel.  
+para que el controlador acceda al modelo, 
+
+Routing refers to determining how an application responds to a client request to a particular endpoint, which is a URI (or path) and a specific HTTP request method (GET, POST, and so on).
+Each route can have one or more handler functions, which are executed when the route is matched.
+
+Voy a usar el enrutador como controlador, pues se encargará de renderizar las vistas y pasarle datos a través de los modelos.
+
 ```js
 const express = require('express');
 const router = express.Router();
