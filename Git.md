@@ -1,2 +1,2 @@
-[Conceptos](Conceptos)  [Git](Git)
+[Principal](Home)=>[Conceptos](Conceptos)==>[Git](Git)
 <p>Git es un sistema de control de versiones descentralizado, creado por Linus Torvalds con la intención de tener un sistema confiable para llevar el control de versiones de desarrollo de software con una metodología que supere las limitaciones que presentaban los sistemas de control de versiones ya [existentes](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#cvs) </p>
