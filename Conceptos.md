@@ -1,41 +1,240 @@
-### Arquitectura Cliente-Servidor
-<p>Este patrón consiste en dos partes; un servidor y múltiples clientes. El componente del servidor proporcionará servicios a múltiples componentes del cliente. Los clientes solicitan servicios del servidor y el servidor proporciona servicios relevantes a esos clientes. Además, el servidor sigue escuchando las solicitudes de los clientes.</p>
+**Caso de Estudio 1**  
+## SisControlDeEstudios
+Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el contexto, podrán tener la condición de alumnos y/o profesores. El contexto será la materia en la que dicho usuario estara relacionado. Esta entidad estara representada en el sistema y tendrá las propiedades y los estados de un aula real. El backend de dicho sistema será una aplicación sobre el patrón desarrollada en Nodejs.
 
-### Paradigma Modelo-Vista-Controlador
+<section id="6 Escenario">
 
-Paradigma de diseño/programación que consiste en la separación en tres estructuras principales, una que maneja los datos (modelo), una que maneja como/cuales datos se verán (vista) y otra que se encarga de gestionar las peticiones entre toda el entorno (controlador). Puede verse ampliado [aquí](MVC)
+### Reglas De Negocio
 
-### Backend
+<table class="table table-sm table-bordered table-striped">
 
- es la parte que se conecta con la base de datos y el servidor que utiliza dicho sitio web, esto es invisible para el usuario y allí decimos que funciona del lado del servidor.
-### FrontEnd
+<tbody>
 
-Es la parte de un sitio web que interactúa con los usuarios, por eso se dice que está del lado del cliente.
+<tr>
 
-### IDEs:
+<td>REGLAS DE NEGOCIO</td>
 
-> Entorno de Desarrollo Integrado, por sus siglas en inglés, es una aplicación que proporciona servicios que permiten facilitar el trabajo de desarrollo de software.  
-Usualmente el IDE consiste en un editor de código fuente, un compilador (o intérprete) y un depurador. Muchos IDE modernos cuentan también con un navegador de clases, buscador de objetos y un diagrama de jerarquía de clases, para desarrollo POO.
-[Fuente: Wikipedia](www.wikipedia.org)
+<td>DESCRIPCIÓN</td>
 
-### DBMS
+</tr>
 
-Un sistema manejador de bases de datos o DataBase Management System (DBMS) son aplicaciones cuya función es servir de interfaz entre la base de datos, el usuario y las distintas aplicaciones utilizadas.
-Un sistema manejador de bases de datos o DataBase Management System (DBMS) son aplicaciones cuya función es servir de interfaz entre la base de datos, el usuario y las distintas aplicaciones utilizadas. Fuente: Clases
+<tr>
 
-### CVS
+<td>Username:</td>
 
-<p> Concurrent Versions System o simplemente CVS, es una aplicación informática que implementa un sistema de control de versiones: mantiene el registro de todo el trabajo y los cambios en los ficheros, que forman un proyecto y permite que distintos desarrolladores colaboren. CVS se ha hecho popular en el mundo del software libre. </p>
+<td>Solo se aceptarán caracteres numéricos correspodientes al nro. de cédula del usuario</td>
 
-<p> CVS utiliza una arquitectura cliente-servidor: un servidor guarda la(s) versión(es) actual(es) del proyecto y su historial. Los clientes se conectan al servidor para sacar una copia completa del proyecto. Esto se hace para que eventualmente puedan trabajar con esa copia y más tarde ingresar sus cambios con comandos GNU.</p>
-### Diccionario de Datos
+</tr>
 
-<p>Es una forma que tienen los diseñadores de software para establecer convenciones con respecto a los datos que </p>
+<tr>
 
-### Dominio:
+<td>Correo electrónico:</td>
 
-<p>Un dominio es un conjunto de posibles valores para un campo. Cuando un campo pertenece a un dominio se dice que está restringido a él, ya que no puede tomar valores fuera de los establecidos.</p>
+<td>Solo se aceptarán dominios gmail y ucla.edu.ve</td>
 
-### DBMS:
+</tr>
 
-<p>Un sistema manejador de bases de datos o DataBase Management System (DBMS) son aplicaciones cuya función es servir de interfaz entre la base de datos, el usuario y las distintas aplicaciones utilizadas.</p>
+</tbody>
+
+</table>
+
+</section>
+
+### Modelo
+El Modelo es donde toda la lógica del negocio se ejecuta.  La manera de asegurarse que esta se respete, es ejecutandola desde la parte más medular del Modelo, la Base de Datos.  En este Caso de Estudio estamos implementando tres formas distintas de seguir la lógica del negocio en Postgresql: definición de las restricciones en la creacióm de tablas (constraint), triggers y dominios.
+
+##### Validaciones para proteger la Funcionalidad en el Modelo
+
+######  Constraint:
+Las restricciones que se imponen a las columnas de una tabla previenen la introducción de datos inválidos que violen la lógica de negocio. De esta forma, crearíamos nuestra tabla de usuarios asi:
+```sql
+CREATE TABLE tb_user (
+          id serial PRIMARY KEY
+          ,deleted SMALLINT 
+          ,suspended SMALLINT
+          ,username VARCHAR(30)
+          ,firstname VARCHAR(100) not null
+          ,lastname VARCHAR(100) not null
+          ,email VARCHAR(100)
+          ,CHECK (deleted <1)
+          ,CHECK (suspended <1)  
+        );
+```
+###### Trigger:
+Un trigger es una función que se ejecuta cuando una acción específica ocurre en la Base de Datos.  En este caso, crearemos un trigger que arroje una excepción cuando traten de almacenarse datos en el modelo que no respeten la lógica del negocio.   
+
+```sql
+CREATE TRIGGER trValidaCorreo
+ BEFORE INSERT ON tb_user
+ FOR EACH ROW EXECUTE PROCEDURE validaCorreo();
+ ```
+Definimos el trigger trValidaCorreo para que actue sobre nuestra tabla tb_user, antes de la inserción invocando la función que definimos a continuación: 
+```sql
+CREATE OR REPLACE FUNCTION validaCorreo() RETURNS trigger AS $$ 
+          BEGIN 
+           IF NEW.email ~* '^[A-Za-z0-9._%-]+@gmail.com+$' OR NEW.email ~* '^[A-Za-z0-9._%-]+@ucla.edu.ve+$' 
+            THEN 
+            ELSE RAISE EXCEPTION 'Solo son permitidos correos ucla.edu.ve o gmail.com'; 
+           END IF; 
+          RETURN NEW; 
+          END; 
+         $$ LANGUAGE plpgsql SECURITY DEFINER; 
+ ```
+validaCorreo() valida que la entrada cumpla la lógica de negocio.
+> RECOMENDACIÓN: El uso de triggers para esta función puede ralentizar el rendimiento del sistema cuando se hacen inserciones por lotes. Se recomienda su uso solo para tablas de administración del sistema y no tablas de usuario.
+>
+######  Dominio:
+El dominio de datos se refiere al conjunto de valores que un elemento de datos puede acceder.  Estos valores estan definidos en el diccionario de datos.  En nuestro caso de Estudio, vamos a crear un dominio que usaremos en la definición de la tabla tb_user. 
+```sql
+ CREATE EXTENSION citext;
+        CREATE DOMAIN dm_email AS citext
+        CHECK(
+           VALUE ~* '^[A-Za-z0-9._%-]+@gmail.com+$' 
+           OR ~* '^[A-Za-z0-9._%-]+@ucla.edu.ve+$' 
+           );
+```
+Postgresql ofrece un mecanismo para probar dominios. 
+```sql
+db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail.com'::**dm_email**;
+ dm_email
+ --------------------------------
+ lenguajesdealtonivel@gmail.com
+ (1 row)
+```
+
+```sql
+ db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail'::**dm_email**;
+ ERROR: value for domain **dm_email** violates check constraint "dm_email_check"
+```
+Luego, asignamos este dominio al campo de la tabla sujeto a validación.  
+```sql
+ CREATE TABLE tb_user (
+ id serial primary key
+ ,deleted smallint
+ ,suspended smallint
+ ,username varchar(30)
+ ,firstname varchar(100) not null
+ ,lastname varchar(100) not null
+ ,email **dm_email**
+ );
+```
+Hacemos una prueba final, con un query de inserción con datos que esten fuera del diccionario de datos.
+```sql
+ INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (
+ deleted
+ ,suspended
+ ,username
+ ,firstname
+ ,lastname
+ ,email
+ )
+ VALUES
+ (
+ 0
+ ,0
+ ,'15598676'
+ ,'Carlos'
+ ,'Batalla'
+ ,'carlos@.com'
+ );
+ ERROR: value for domain **dm_email** violates check constraint "dm_email_check"
+```
+De esta forma, cerramos la inserción de valores a los definidos en la lógica de negocio y el diccionario de datos desde el Modelo en la Base de Datos.
+</section>
+Ahora, vamos a implementar el código en Node.js del Modelo.  Postgresql no es una Base de Datos con orientación a objetos
+[OODB](https://www.c-sharpcorner.com/article what-are-object-oriented-databases-and-their-advantages2/), pero podemos acercar el diseño del sistema  
+a ese paradigma. Entonces, el Modelo ofrecerá los métodos necesarios para operar en la Base de Datos como si fuera su interfaz.  En un objeto, solo se puede acceder a los datos a través de la interfaz de usuario.  Asi tenemos el código de los métodos 'obtener' e 'insertar'.  Es opcional programar la lógica del negocio aqui por que ya esta en las funciones, triggers y dominios de la base de datos.   En situaciones más complejas, requeriremos métodos que traten los datos más ampliamente, pero la lógica del negocio reside en nuestra Base de Datos. 
+
+```js
+const conexion = require("../conexion")
+module.exports = {
+    async insertar(username, nombre, apellido, correo) {
+        let resultados = await conexion.query(`INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (     
+            username
+            ,firstname
+            ,lastname
+            ,email
+            )
+            VALUES
+            ($1,$2,$3,$4)`, [username, nombre, apellido, correo]);
+        return resultados;
+    }
+    , async obtener() {
+        const resultados = await conexion.query("select username, firstname, lastname, email from tb_user");
+        return resultados.rows;
+    }
+}
+```
+
+> RECOMENDACIÓN: En el query de inserción estamos haciendo uso de los placeholders ($1, $2 etc.) para el paso de parámetros y asi separar la lógica del query y los datos.  Esto se llama, queries parametrizados y es una técnica para evitar la [inyección SQL](https://medium.com/@chawdamrunal/sql-injection-a400c8fe82f).  
+>
+
+```js
+ const pg = require('pg')
+ const conString = "postgres://db_usr:pwd@serverName/db_lenguajesaltonivel_demo"
+ pg.connect(conString, (err, client) => {
+ client.query("SELECT * FROM tb_user", (err, res) => {
+ //en res.rows esta el arreglo que contiene los regs. del query
+ })
+ })
+```
+
+</section>
+
+### Controlador
+```js
+const express = require('express');
+const router = express.Router();
+
+const usuariosModel = require("../models/usuarios");
+
+router.get('/', function (req, res, next) {
+    usuariosModel.obtener().then(usuarios => {
+        res.render("usuarios/ver", {
+            usuarios: usuarios,
+        });
+    })
+        .catch(err => {
+            return res.status(500).send("Error obteniendo usuarios");
+        });
+});
+
+router.post('/insertar', function (req, res, next) {
+    usuariosModel.insertar(username, nombre, apellido, correo).then(
+        idUsuarioInsertado => {
+            res.redirect("/usuarios");
+        }
+    )
+        .catch(err => {
+            return res.status(500).send("Error insertando producto");
+        });
+}
+);
+
+module.exports = router;
+```
+### Vista
+
+```html
+<%- include("../header"); %>
+<div class="col-12">
+    <h1>Agregar usuario</h1>
+    <form method="post" action="/usuarios/insertar">
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input required id="nombre" placeholder="Nombre del usuario" class="form-control" type="text"
+                name="firstname">
+        </div>
+        <div class="form-group">
+            <label for="lastname">Apellido</label>
+            <input required id="lastname" placeholder="apellido del usuario" class="form-control" type="number"
+                name="lastname">
+        </div>
+        <div class="form-group">
+            <button class="btn btn-success">Guardar</button>
+            &nbsp;<a href="/usuarios" class="btn btn-primary">Volver</a>
+        </div>
+    </form>
+</div>
+<%- include("../footer"); %>
+```
