@@ -27,7 +27,7 @@
 
 <td>Yimi Rosendo</td>
 
-<td>Ingeniero en informática, Especialista en Gerencia de Telecomunicaciones, he trabajado más en el área de redes, he desarrollado pocas aplicaciones web, un sistema de control de estudio para una escuela de postgrado de la Universidad Militar Bolivariana y un sistema registro y control de personal militar, desarrollo con el servidor Apache, PHP, PHP MY ADMIN.</td>
+<td>Yimi Rosendo Ingeniero en Informática, Especialista en Gerencia de Telecomunicaciones, ha trabajado en el área de redes, ha desarrollado aplicaciones web, como un sistema de control de estudio para la escuela de postgrado de la Universidad Militar Bolivariana y un sistema registro y control de personal militar, desarrollado con el servidor Apache, PHP, PHP MY ADMIN.</td>
 
 </tr>
 
@@ -35,7 +35,7 @@
 
 <td>Ivan Puertas</td>
 
-<td>Ingeniero Electrónico mención control, trabajé en programación de PLC y sistemas SCADA. He sido docente de las siguientes cátedras: Sistemas de control, Laboratorio de Instrumentación Industrial, sistemas digitales I y II, y Electrónica. He trabajado también en el área de soporte técnico. Actualmente se centra en la elaboración de prototipos con la plataforma Arduino y en Phyton como lenguaje de desarrollo. Adicionalmente labora en otra área distinta de la ingeniería como docente Investigador en el área cultural, con una maestría en educación por parte de la Universidad Experimental Rómulo Gallegos, siendo facilitador y asesor en cursos de licenciatura y especialización.</td>
+<td>Ingeniero Electrónico mención control. Ha trabajado en programación de PLC y sistemas SCADA. Ha sido docente de las siguientes cátedras: Sistemas de control, Laboratorio de Instrumentación Industrial, sistemas digitales I y II, y Electrónica. Ha trabajado también en el área de soporte técnico de equipos informáticos. Actualmente su interés se centra en la elaboración de prototipos con la plataforma Arduino y en Phyton como lenguaje de desarrollo.</td>
 
 </tr>
 
