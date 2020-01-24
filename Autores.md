@@ -25,7 +25,7 @@
 
 <tr>
 
-<td>Yimi Rosendo</td>
+<td>Yimy Rosendo</td>
 
 <td>Yimi Rosendo Ingeniero en Informática, Especialista en Gerencia de Telecomunicaciones, ha trabajado en el área de redes, ha desarrollado aplicaciones web, como un sistema de control de estudio para la escuela de postgrado de la Universidad Militar Bolivariana y un sistema registro y control de personal militar, desarrollado con el servidor Apache, PHP, PHP MY ADMIN.</td>
 
