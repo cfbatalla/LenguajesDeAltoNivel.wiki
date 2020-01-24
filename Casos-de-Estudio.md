@@ -1,6 +1,6 @@
 [Principal](Home)=>[Casos de Estudio](Casos-de-Estudio)
 
-## En este Manual se plantean tres(03) casos de estudios, que serán resueltos utilizando como metodología utilizando el paradigma Modelo-Vista-Controlador(MVC)
+## En este Manual se plantean tres(03) casos de estudios, que serán resueltos utilizando como metodología el paradigma Modelo-Vista-Controlador(MVC)
 
 ## [Caso de Estudio 1](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-Estudio-1)
  
