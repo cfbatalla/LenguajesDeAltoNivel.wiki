@@ -1,5 +1,6 @@
 <section>
-: [Principal](Home)>[Autores](Autores)
+[Principal](Home)>[Autores](Autores)
+
 ### Autores
 
 <table>
