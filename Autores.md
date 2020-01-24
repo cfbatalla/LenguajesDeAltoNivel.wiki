@@ -1,51 +1,46 @@
 [Principal](Home)=>[Autores](Autores)
 <section>
 
-### Autores
+## Autores
 
 <table>
 
 <tbody>
 
+### Ing. Carlos F. Batalla
+
+Ing. en Informatica de la Universidad Centroccidental Lisandro Alvarado con experiencia en desarrollo en los lenguajes de programación ABAP,C# y SQL para PostgreSQL y SQL Server. Experiencia en administración de sistemas Linux y ambientes de virtualización.
+
 <tr>
 
-<td>Ing. Carlos F. Batalla</td>
+### Ing. Fidel Palma
 
-<td>Ing. en Informatica de la Universidad Centroccidental Lisandro Alvarado con experiencia en desarrollo en los lenguajes de programación ABAP,C# y SQL para PostgreSQL y SQL Server. Experiencia en administración de sistemas Linux y ambientes de virtualización.</td>
+Ingeniero Electrónico: Mención Comunicaciones. Especialista de Telecom, trabaja en el área de Redes y Telefonía IP, actualmente está encargado de gestionar la seguridad de redes y la conectividad entre sitios usando tecnología de Fortinet, Mikrotik y Ubiquiti. Actualmente adquiriendo responsabilidad en el área de gestión de servidores virtualizados con XenServer y Servicios Cloud, utilizando Docker y AWS;
+</tr>
+
+<tr>
+
+### Ing. Yimy Rosendo
+
+Ingeniero en Informática, Especialista en Gerencia de Telecomunicaciones, ha trabajado en el área de redes, ha desarrollado aplicaciones web, como un sistema de control de estudio para la escuela de postgrado de la Universidad Militar Bolivariana y un sistema registro y control de personal militar, desarrollado con el servidor Apache, PHP, PHP MY ADMIN.
 
 </tr>
 
 <tr>
 
-<td>Ing. Fidel Palma</td>
+### Ing. Ivan Puertas
 
-<td>Ingeniero Electrónico: Mención Comunicaciones. Especialista de Telecom, trabaja en el área de Redes y Telefonía IP, actualmente está encargado de gestionar la seguridad de redes y la conectividad entre sitios usando tecnología de Fortinet, Mikrotik y Ubiquiti. Actualmente adquiriendo responsabilidad en el área de gestión de servidores virtualizados con XenServer y Servicios Cloud, utilizando Docker y AWS.;</td>
+Ingeniero Electrónico mención control. Ha trabajado en programación de PLC y sistemas SCADA. Ha sido docente de las siguientes cátedras: Sistemas de control, Laboratorio de Instrumentación Industrial, sistemas digitales I y II, y Electrónica. Ha trabajado también en el área de soporte técnico de equipos informáticos. Actualmente su interés se centra en la elaboración de prototipos con la plataforma Arduino y en Phyton como lenguaje de desarrollo.
 
 </tr>
-
 <tr>
 
-<td>Ing. Yimy Rosendo</td>
 
-<td>Ingeniero en Informática, Especialista en Gerencia de Telecomunicaciones, ha trabajado en el área de redes, ha desarrollado aplicaciones web, como un sistema de control de estudio para la escuela de postgrado de la Universidad Militar Bolivariana y un sistema registro y control de personal militar, desarrollado con el servidor Apache, PHP, PHP MY ADMIN.</td>
 
-</tr>
 
-<tr>
+## Asesor Académico
 
-<td>Ing. Ivan Puertas</td>
-
-<td>Ingeniero Electrónico mención control. Ha trabajado en programación de PLC y sistemas SCADA. Ha sido docente de las siguientes cátedras: Sistemas de control, Laboratorio de Instrumentación Industrial, sistemas digitales I y II, y Electrónica. Ha trabajado también en el área de soporte técnico de equipos informáticos. Actualmente su interés se centra en la elaboración de prototipos con la plataforma Arduino y en Phyton como lenguaje de desarrollo.</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-### Asesor Académico
-<table>
-<td>  Dr. Giovanni Torrealba</td>
+ ### Dr. Giovanni Torrealba</td>
 
 <td>Ingeniero en Informática, egresado de la UCLA en el año 1995, MSc. en Sistemas de Información,
 Año 2002. Dr. en Gerencia Avanzada, Año 2017, UFT, PhD en Estudios Libres en el Año 2019. Especialidades: Diseño e implementación de soluciones enfocado en el paradigma de Orientación a Objetos
@@ -60,5 +55,6 @@ con el paradigma de Orientación a Objetos
  Gerencia estratégica de proyectos, bajo paradigmas ubicuos y disruptivos
  Diseño e implementación de aplicaciones Android. 
 Entre su experiencia profesional, se desempeña en la actualidad como profesor a tiempo completo en el Decanato de Ciencias y Tecnología de la UCLA, bajo la categoría de agregado, ademas paralelamente ejerce como Director de la empresa Centro de Computación G&T Sistemas C.A.</td>
-</table>
+
+</tbody>
 </section>
