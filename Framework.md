@@ -17,9 +17,9 @@
 
 <tr>
 
-<td>Laravel</td>
+<td>_**Laravel**_</td>
 
-<td>Django</td>
+<td>_**Django**_</td>
 
 </tr>
 
