@@ -20,7 +20,7 @@
    * [Django](Django)
 * [Ciclo DevOps](CicloDevOps)
 
-* [Casos](casos)
+* [Casos](Casos-de-Estudio)
    * [Caso de Estudio 1](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-Estudio-1)
    * [Caso de Estudio 2](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-Estudio-2)
    * [Caso de Estudio 3](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-Estudio-3)
