@@ -1,4 +1,4 @@
-file:///C:/Users/Arelys/Desktop/devops.jpg
+![](C:\Users\Arelys\Desktop\devops.jpg)
 
 La palabra **DevOps** se compone de las palabras: **Development y Operations** . Lo que se traduce a Desarrollo y Operaciones. Esto hace referencia a una metodología para desarrollar software priorizando la fusión entre dos tipos de profesionales: Developers y profesionales de operaciones en el área IT (equipo de control de calidad (Quality Assurance) y Diseñadores UX/UI).
 
@@ -30,3 +30,4 @@ Un ciclo implica una serie de pasos que se construyen y se repiten. Esta serie d
 **6)Configure**
 
 **7)Monitor**
+
