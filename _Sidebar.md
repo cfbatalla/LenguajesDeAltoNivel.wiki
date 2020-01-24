@@ -17,8 +17,8 @@
 
   
 * [Framework](Framework)
- * [Django](Django)
- * [Ciclo DevOps](CicloDevOps)
+   * [Django](Django)
+   * [Ciclo DevOps](CicloDevOps)
   
 * [Caso de Estudio 1](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-Estudio-1)
 * [Caso de Estudio 2](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-Estudio-2)
