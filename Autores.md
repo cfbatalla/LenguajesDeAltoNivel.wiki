@@ -15,7 +15,7 @@ Ing. en Informatica de la Universidad Centroccidental Lisandro Alvarado con expe
 
 ### Ing. Fidel Palma
 
-Ingeniero Electrónico: Mención Comunicaciones. Especialista de Telecom, trabaja en el área de Redes y Telefonía IP, actualmente está encargado de gestionar la seguridad de redes y la conectividad entre sitios usando tecnología de Fortinet, Mikrotik y Ubiquiti. Actualmente adquiriendo responsabilidad en el área de gestión de servidores virtualizados con XenServer y Servicios Cloud, utilizando Docker y AWS;
+Ingeniero Electrónico: Mención Comunicaciones. Especialista de Telecom, trabaja en el área de Redes y Telefonía IP, actualmente está encargado de gestionar la seguridad de redes y la conectividad entre sitios usando tecnología de Fortinet, Mikrotik y Ubiquiti. Actualmente adquiriendo responsabilidad en el área de gestión de servidores virtualizados con XenServer y Servicios Cloud, utilizando Docker y AWS.
 </tr>
 
 <tr>
@@ -43,17 +43,30 @@ Ingeniero Electrónico mención control. Ha trabajado en programación de PLC y 
  ### Dr. Giovanni Torrealba</td>
 
 <td>Ingeniero en Informática, egresado de la UCLA en el año 1995, MSc. en Sistemas de Información,
-Año 2002. Dr. en Gerencia Avanzada, Año 2017, UFT, PhD en Estudios Libres en el Año 2019. Especialidades: Diseño e implementación de soluciones enfocado en el paradigma de Orientación a Objetos
- Diseño e implementación de sistemas integrados para la administración pública y privada
- Uso intensivo de las arquitecturas Cliente-Servidor y MVC (Modelo-Vista-Controlador)
- Diseño e implementación de bases de datos relacionales: Firebird, MySQL, PostgreSQL, ORACLE, y otras.
- Diseño, desarrollo e implantación de interfaces de usuarios con herramientas de Desarrollo Rápido de
-Aplicaciones (RAD)
- Diseño e implementación de herramientas para Ingeniería de Sistemas Asistida por Computador (CASE)
- Diseño e implementación de estrategias de enseñanza y aprendizaje de la programación de computadoras
-con el paradigma de Orientación a Objetos
- Gerencia estratégica de proyectos, bajo paradigmas ubicuos y disruptivos
- Diseño e implementación de aplicaciones Android. 
+Año 2002. Dr. en Gerencia Avanzada, Año 2017, UFT, PhD en Estudios Libres en el Año 2019, UFT.
+
+**Especialidades** 
+
+* Diseño e complementación de soluciones enfocado en el paradigma de Orientación a Objetos
+
+* Diseño e implementación de sistemas integrados para la administración pública y privada
+
+* Uso intensivo de las arquitecturas Cliente-Servidor y MVC (Modelo-Vista-Controlador)
+
+* Diseño e implementación de bases de datos relacionales: Firebird, MySQL, PostgreSQL, ORACLE, y otras.
+
+* Diseño, desarrollo e implantación de interfaces de usuarios con herramientas de Desarrollo Rápido de
+* Aplicaciones (RAD)
+
+* Diseño e implementación de herramientas para Ingeniería de Sistemas Asistida por Computador (CASE)
+
+* Diseño e implementación de estrategias de enseñanza y aprendizaje de la programación de computadoras con el paradigma de Orientación a Objetos
+
+* Gerencia estratégica de proyectos, bajo paradigmas ubicuos y disruptivos
+
+* Diseño e implementación de aplicaciones Android. 
+
+
 Entre su experiencia profesional, se desempeña en la actualidad como profesor a tiempo completo en el Decanato de Ciencias y Tecnología de la UCLA, bajo la categoría de agregado, ademas paralelamente ejerce como Director de la empresa Centro de Computación G&T Sistemas C.A.</td>
 
 </tbody>
