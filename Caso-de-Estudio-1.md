@@ -141,12 +141,14 @@ Hacemos una prueba final, con un query de inserción con datos que esten fuera d
 ```
 De esta forma, cerramos la inserción de valores a los definidos en la lógica de negocio y el diccionario de datos desde el Modelo en la Base de Datos.
 </section>
+Ahora, vamos a implementar el código en Node.js del Modelo.  Postgresql no es una Base de Datos con orientación a [Ojetos Object-Oriented Database - OODB](https://www.c-sharpcorner.com/article what-are-object-oriented-databases-and-their-advantages2/), pero podemos acercar el diseño del sistema  
+a ese paradigma. Entonces, el Modelo ofrecerá los métodos necesarios para operar en la Base de Datos como si fuera su interfaz.  En un objeto, solo se puede acceder a los datos a través de la interfaz de usuario.  Asi tenemos el código de los métodos 'obtener' e 'insertar'.  Es opcional programar la lógica del negocio aqui por que ya esta en las funciones, triggers y dominios de la base de datos.   En situaciones más complejas, requeriremos métodos que traten los datos más ampliamente, pero la lógica del negocio reside en nuestra Base de Datos. 
 
 ```js
 const conexion = require("../conexion")
 module.exports = {
     async insertar(username, nombre, apellido, correo) {
-        let resultados = await conexion.query(`INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (         
+        let resultados = await conexion.query(`INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (     
             username
             ,firstname
             ,lastname
@@ -162,7 +164,9 @@ module.exports = {
     }
 }
 ```
-aqui van las consideraciones al escoger un db. Como se ajusta al mvc
+
+> RECOMENDACIÓN: En el query de inserción estamos haciendo uso de los placeholders ($1, $2 etc.) para el paso de parámetros y asi separar la lógica del query y los datos.  Esto se llama, queries parametrizados y es una técnica para evitar la [inyección SQL](https://medium.com/@chawdamrunal/sql-injection-a400c8fe82f).  
+>
 
 ```js
  const pg = require('pg')
