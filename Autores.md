@@ -1,4 +1,4 @@
-[Principal](Home)>[Justificación](Justificación)
+[Principal](Home)>[Autores](Autores)
 <section>
 
 ### Autores
