@@ -1,4 +1,4 @@
-[Principal](Home)>[Objetivos](Objetivos)
+[Principal](Home)=>[Objetivos](Objetivos)
 ## Objetivo General
 <p>Proveer al DCyT una aproximación a un marco referencial para el desarrollo de aplicaciones web en la arquitectura Modelo-Vista-Controlador</p>
 
