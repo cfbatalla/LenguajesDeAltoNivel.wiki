@@ -41,43 +41,11 @@ Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el
 </section>
 
 ### Modelo
-
-```js
-const conexion = require("../conexion")
-module.exports = {
-
-    async insertar(username, nombre, apellido, correo) {
-        let resultados = await conexion.query(`INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (            
-            username
-            ,firstname
-            ,lastname
-            ,email
-            )
-            VALUES
-            ($1,$2,$3,$4)`, [username, nombre, apellido, correo]);
-        return resultados;
-    }
-    , async obtener() {
-        const resultados = await conexion.query("select username, firstname, lastname, email from tb_user");
-        return resultados.rows;
-    }
-}
-```
-
-
-#### Base de Datos
-
-aqui van las consideraciones al escoger un db. Como se ajusta al mvc
-
-##### Escenario demostrativo PG
-
-aqui vas a colocar escenario demostrativo en PG donde se hagan validaciones que preserven la integridad del modelo. Para esto, debes crear unas tablas y crear unos DOMAINS asociado a esas tablas, con algun sistema de control de estudio como cumlaude. debes incluir un MER de esas hipotetica DB para ilustrarlo mejor. Como en consideraciones, colocaste que el idioma es ingles, los nombres de las tablas seran en ingles.
-
-##### Validaciones para proteger la Funcionalidad en el Modelo
+El Modelo es donde toda la lógica del negocio se ejecuta.  La manera de asegurarse que esta se respete, es ejecutandola desde la parte más medular del Modelo, la Base de Datos.  En este ejemplo estamos implementando tres formas distintas de seguir la lógica del negocio en Postgresql: definición de las restricciones en la creacióm de tablas (constraint), triggers y dominios.
 
 ######  Constraint:
-
-especificacion tecnica de la creacion de la tabla y su constraint:
+Las restricciones que se imponen a las columnas de una tabla previenen la introduccion de datos invalidos que violen la logica de negocio. 
+Constraint:
 ```sql
 CREATE TABLE tb_user (
           id serial PRIMARY KEY
@@ -91,10 +59,7 @@ CREATE TABLE tb_user (
           ,CHECK (suspended <1)  
         );
 ```
-
-
 ###### Trigger:
-
 especificacion tecnica del trigger:
 
 ```sql
@@ -174,6 +139,40 @@ db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail.com'::**dm_email
 ```
 
 </section>
+iolen la logica de negocio. 
+
+
+```js
+const conexion = require("../conexion")
+module.exports = {
+
+    async insertar(username, nombre, apellido, correo) {
+        let resultados = await conexion.query(`INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (            
+            username
+            ,firstname
+            ,lastname
+            ,email
+            )
+            VALUES
+            ($1,$2,$3,$4)`, [username, nombre, apellido, correo]);
+        return resultados;
+    }
+    , async obtener() {
+        const resultados = await conexion.query("select username, firstname, lastname, email from tb_user");
+        return resultados.rows;
+    }
+}
+```
+
+
+#### Base de Datos
+
+aqui van las consideraciones al escoger un db. Como se ajusta al mvc
+
+
+
+##### Validaciones para proteger la Funcionalidad en el Modelo
+
 
 <section>
 
