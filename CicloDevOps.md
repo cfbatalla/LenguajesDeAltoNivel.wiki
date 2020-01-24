@@ -12,7 +12,7 @@ La palabra DevOps se compone de las palabras: _**Development y Operations**_ lo 
 
 Un ciclo implica una serie de pasos que se construyen y se repiten. Esta serie de procesos no tiene un último paso, es algo que debe continuar. Desde el primer paso se promueve la mejora y la organización, lo que llevará nuevos features a producción de la manera más rápida y eficiente posible. Evitando bugs y todo tipo de fallos.
 
-## Toda la metodología inicia en el equipo de Developers. Los pasos en este departamento se reparten de la siguiente forma:
+ Toda la metodología inicia en el equipo de Developers. Los pasos en este departamento se reparten de la siguiente forma:
 
 _**1) Plan**_
 
@@ -23,7 +23,7 @@ _**3)Verify**_
 _**4)Package**_
 
 
-## La segunda parte de la metodología DevOps sigue junto al equipo de Operations. Los pasos son los siguientes:
+ La segunda parte de la metodología DevOps sigue junto al equipo de Operations. Los pasos son los siguientes:
 
 _**5)Release**_
 
