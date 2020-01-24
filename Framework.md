@@ -10,7 +10,6 @@
 
 <section id="7">
 
-### Comparativa Frameworks
 
 <table class="table table-sm table-bordered table-striped">
 
