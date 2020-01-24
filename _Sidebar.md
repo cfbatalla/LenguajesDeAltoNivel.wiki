@@ -15,8 +15,7 @@
 
    * [Git](Git)
 
-   * [Framework](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#framework)
-      * [Django](Django)
+   * [Django](Django)
    * [Ciclo DevOps](Ciclo DevOps)
 * [Framework](Framework)
 * [Caso de Estudio 1](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Caso-de-Estudio-1)
