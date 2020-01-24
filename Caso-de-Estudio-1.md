@@ -41,11 +41,12 @@ Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el
 </section>
 
 ### Modelo
-El Modelo es donde toda la lógica del negocio se ejecuta.  La manera de asegurarse que esta se respete, es ejecutandola desde la parte más medular del Modelo, la Base de Datos.  En este ejemplo estamos implementando tres formas distintas de seguir la lógica del negocio en Postgresql: definición de las restricciones en la creacióm de tablas (constraint), triggers y dominios.
+El Modelo es donde toda la lógica del negocio se ejecuta.  La manera de asegurarse que esta se respete, es ejecutandola desde la parte más medular del Modelo, la Base de Datos.  En este Caso de Estudio estamos implementando tres formas distintas de seguir la lógica del negocio en Postgresql: definición de las restricciones en la creacióm de tablas (constraint), triggers y dominios.
+
+##### Validaciones para proteger la Funcionalidad en el Modelo
 
 ######  Constraint:
-Las restricciones que se imponen a las columnas de una tabla previenen la introduccion de datos invalidos que violen la logica de negocio. 
-Constraint:
+Las restricciones que se imponen a las columnas de una tabla previenen la introducción de datos inválidos que violen la lógica de negocio. De esta forma, crearíamos nuestra tabla de usuarios asi:
 ```sql
 CREATE TABLE tb_user (
           id serial PRIMARY KEY
@@ -60,14 +61,14 @@ CREATE TABLE tb_user (
         );
 ```
 ###### Trigger:
-especificacion tecnica del trigger:
+Un trigger es una función que se ejecuta cuando una acción específica ocurre en la Base de Datos.  En este caso, crearemos un trigger que arroje una excepción cuando traten de almacenarse datos en el modelo que no respeten la lógica del negocio.   
 
 ```sql
 CREATE TRIGGER trValidaCorreo
  BEFORE INSERT ON tb_user
  FOR EACH ROW EXECUTE PROCEDURE validaCorreo();
  ```
-
+Definimos el trigger trValidaCorreo para que actue sobre nuestra tabla tb_user, antes de la inserción invocando la función que definimos a continuación: 
 ```sql
 CREATE OR REPLACE FUNCTION validaCorreo() RETURNS trigger AS $$ 
           BEGIN 
@@ -79,31 +80,20 @@ CREATE OR REPLACE FUNCTION validaCorreo() RETURNS trigger AS $$
           END; 
          $$ LANGUAGE plpgsql SECURITY DEFINER; 
  ```
-
+validaCorreo() valida que la entrada cumpla la lógica de negocio.
+> RECOMENDACIÓN: El uso de triggers para esta función puede ralentizar el rendimiento del sistema cuando se hacen inserciones por lotes. Se recomienda su uso solo para tablas de administración del sistema y no tablas de usuario.
+>
 ######  Dominio:
-
+El dominio de datos se refiere al conjunto de valores que un elemento de datos puede acceder.  Estos valores estan definidos en el diccionario de datos.  En nuestro caso de Estudio, vamos a crear un dominio que usaremos en la definición de la tabla tb_user. 
 ```sql
  CREATE EXTENSION citext;
-    
         CREATE DOMAIN dm_email AS citext
         CHECK(
            VALUE ~* '^[A-Za-z0-9._%-]+@gmail.com+$' 
            OR ~* '^[A-Za-z0-9._%-]+@ucla.edu.ve+$' 
            );
 ```
-
-```sql
- CREATE TABLE tb_user (
- id serial primary key
- ,deleted smallint
- ,suspended smallint
- ,username varchar(30)
- ,firstname varchar(100) not null
- ,lastname varchar(100) not null
- ,email **dm_email**
- );
-```
-
+Postgresql ofrece un mecanismo para probar dominios. 
 ```sql
 db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail.com'::**dm_email**;
  dm_email
@@ -116,7 +106,19 @@ db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail.com'::**dm_email
  db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail'::**dm_email**;
  ERROR: value for domain **dm_email** violates check constraint "dm_email_check"
 ```
-
+Luego, asignamos este dominio al campo de la tabla sujeto a validación.  
+```sql
+ CREATE TABLE tb_user (
+ id serial primary key
+ ,deleted smallint
+ ,suspended smallint
+ ,username varchar(30)
+ ,firstname varchar(100) not null
+ ,lastname varchar(100) not null
+ ,email **dm_email**
+ );
+```
+Hacemos una prueba final, con un query de inserción con datos que esten fuera del diccionario de datos.
 ```sql
  INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (
  deleted
@@ -137,17 +139,14 @@ db_lenguajesaltonivel_demo=# SELECT 'lenguajesdealtonivel@gmail.com'::**dm_email
  );
  ERROR: value for domain **dm_email** violates check constraint "dm_email_check"
 ```
-
+De esta forma, cerramos la inserción de valores a los definidos en la lógica de negocio y el diccionario de datos desde el Modelo en la Base de Datos.
 </section>
-iolen la logica de negocio. 
-
 
 ```js
 const conexion = require("../conexion")
 module.exports = {
-
     async insertar(username, nombre, apellido, correo) {
-        let resultados = await conexion.query(`INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (            
+        let resultados = await conexion.query(`INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (         
             username
             ,firstname
             ,lastname
@@ -163,25 +162,6 @@ module.exports = {
     }
 }
 ```
-
-
-#### Base de Datos
-
-aqui van las consideraciones al escoger un db. Como se ajusta al mvc
-
-
-
-##### Validaciones para proteger la Funcionalidad en el Modelo
-
-
-<section>
-
-### Framework
-
-aqui van las consideraciones del framework
-
-</section>
-
 aqui van las consideraciones al escoger un db. Como se ajusta al mvc
 
 ```js
