@@ -38,7 +38,14 @@
 <td>Ingeniero Electrónico mención control. Ha trabajado en programación de PLC y sistemas SCADA. Ha sido docente de las siguientes cátedras: Sistemas de control, Laboratorio de Instrumentación Industrial, sistemas digitales I y II, y Electrónica. Ha trabajado también en el área de soporte técnico de equipos informáticos. Actualmente su interés se centra en la elaboración de prototipos con la plataforma Arduino y en Phyton como lenguaje de desarrollo.</td>
 
 </tr>
-<td> Asesor Académico Dr. Giovanni Torrealba</td>
+
+</tbody>
+
+</table>
+
+### Asesor Académico
+<table>
+<td>  Dr. Giovanni Torrealba</td>
 
 <td>Ingeniero en Informática, egresado de la UCLA en el año 1995, MSc. en Sistemas de Información,
 Año 2002. Dr. en Gerencia Avanzada, Año 2017, UFT, PhD en Estudios Libres en el Año 2019. Especialidades: Diseño e implementación de soluciones enfocado en el paradigma de Orientación a Objetos
@@ -53,8 +60,5 @@ con el paradigma de Orientación a Objetos
  Gerencia estratégica de proyectos, bajo paradigmas ubicuos y disruptivos
  Diseño e implementación de aplicaciones Android. 
 Entre su experiencia profesional, se desempeña en la actualidad como profesor a tiempo completo en el Decanato de Ciencias y Tecnología de la UCLA, bajo la categoría de agregado, ademas paralelamente ejerce como Director de la empresa Centro de Computación G&T Sistemas C.A.</td>
-</tbody>
-
 </table>
-
 </section>
