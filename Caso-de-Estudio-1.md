@@ -163,17 +163,17 @@ De esta forma, cerramos la inserción de valores a los definidos en la lógica d
 > RECOMENDACIÓN: La consola de Postgresql es excelente, pero junto a [pgAdmin](https://www.pgadmin.org/)
 las capacidades de administración y desarrollo del equipo técnico serán potenciadas ampliamente. Es una herramienta visual y agnóstica de arquitectura que brinda accesos rápidos y efectivos a todas las instancias de Bases de Datos de su servidor Postgresql.
 
-> Desde Visual Studio Code, puede utilizar [SQL Tools](https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools). Esta herramienta visual permite la conexión y visualización de tablas, funciones y esquemas de una instancia Postgresql.
+> Desde Visual Studio Code, puede utilizar la extensión [SQL Tools](https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools). Esta herramienta visual permite la conexión y visualización de tablas, funciones y esquemas de una instancia Postgresql.
 
 
-Ahora, vamos a implementar el código en Node.js del Modelo.  Postgresql no es una Base de Datos con orientación a [Ojetos Object Oriented Database OODB](https://www.c-sharpcorner.com/article/what-are-object-oriented-databases-and-their-advantages2/), pero podemos acercar el diseño del sistema  
-a ese paradigma. Entonces, el Modelo ofrecerá los métodos necesarios para operar en la Base de Datos como si fuera su interfaz.  En un objeto, solo se puede acceder a los datos a través de la interfaz de usuario.  Así, tenemos el código de los métodos 'obtener' e 'insertar'.  Es opcional programar la lógica del negocio aqui por que ya esta en las tablas, funciones, triggers y dominios de la base de datos.  En situaciones más complejas, requeriremos métodos que traten los datos más ampliamente, pero la lógica del negocio reside en nuestra Base de Datos. 
+Ahora, vamos a implementar el código en Node.js del Modelo.  Postgresql no es una Base de Datos con orientación a [Objetos Object Oriented Database OODB](https://www.c-sharpcorner.com/article/what-are-object-oriented-databases-and-their-advantages2/), pero podemos acercar el diseño del sistema  
+a ese paradigma. Entonces, el Modelo ofrecerá los métodos necesarios para operar en la Base de Datos como si fuera su interfaz.  En un objeto, solo se puede acceder a los datos a través de la interfaz de usuario.  Así, tenemos el código de los métodos 'obtener' e 'insertar'.  Es opcional programar la lógica del negocio aquí por que ya esta en las tablas, funciones, triggers y dominios de la base de datos.  En situaciones más complejas, requeriremos métodos que traten los datos más ampliamente, pero la lógica del negocio reside en nuestra Base de Datos. 
 
 ```js
 const conexion = require("../conexion")
 module.exports = {
     async insertar(username, nombre, apellido, correo) {
-        let resultados = await conexion.query(`SELECT INSERTAR($1,$2,$3,$4);`,[username, nombre, apellido, correo]);
+        let resultados = await conexion.query(`SELECT "INSERTAR"($1,$2,$3,$4);`,[username, nombre, apellido, correo]);
         return resultados;
     }
     , async obtener() {
@@ -182,33 +182,17 @@ module.exports = {
     }
 }
 ```
+Incluimos el módulo 'conexion' donde se encuentran las credenciales de accceso a Postgresql e invocamos las funciones previamente programadas.
 
 > RECOMENDACIÓN: En el query de inserción estamos haciendo uso de los placeholders ($1, $2 etc.) para el paso de parámetros y así separar la lógica del query y los datos.  Esto se llama, queries parametrizados y es una técnica para evitar la [inyección SQL](https://medium.com/@chawdamrunal/sql-injection-a400c8fe82f).  
 >
 
-```js
- const pg = require('pg')
- const conString = "postgres://db_usr:pwd@serverName/db_lenguajesaltonivel_demo"
- pg.connect(conString, (err, client) => {
- client.query("SELECT * FROM tb_user", (err, res) => {
- //en res.rows esta el arreglo que contiene los regs. del query
- })
- })
-```
-
 </section>
 
 ### Controlador
-metodos get post
-express como enrutador
-
-El controlador accede a los métodos del Modelo a través de usuariosModel.  
-para que el controlador acceda al modelo, 
-
-Routing refers to determining how an application responds to a client request to a particular endpoint, which is a URI (or path) and a specific HTTP request method (GET, POST, and so on).
-Each route can have one or more handler functions, which are executed when the route is matched.
-
-Voy a usar el enrutador como controlador, pues se encargará de renderizar las vistas y pasarle datos a través de los modelos.
+Para implementar las funciones del controlador usaremos el framework de JavaScript del lado del servidor: [express](https://expressjs.com/). 
+Express nos proveera de sus funciones como enrutador, al ayudarnos a fijar como el sistema responde a las peticiones del usuario desde la URI a algún método HTTP en particular (GET o POST). Al mismo tiempo, el controlador accede a los métodos del Modelo a través de usuariosModel.  Entonces, express va a renderizar las vistas y a pasar los datos al Modelo.
+Cada ruta puede tener una o varias funciones handler las cuales se ejecutarán cuando una determinada ruta sea tipeada o linkeada.
 
 ```js
 const express = require('express');
@@ -234,7 +218,7 @@ router.post('/insertar', function (req, res, next) {
         }
     )
         .catch(err => {
-            return res.status(500).send("Error insertando producto");
+            return res.status(500).send("Error insertando usuarios");
         });
 }
 );
