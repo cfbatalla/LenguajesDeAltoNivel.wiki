@@ -34,7 +34,7 @@ CVS utiliza una arquitectura cliente-servidor: un servidor guarda la(s) versión
 
 ### Diccionario de Datos
 
-Es una forma que tienen los diseñadores de software para establecer convenciones con respecto a los datos que
+Es una forma que tienen los diseñadores de software para establecer convenciones con respecto a los datos que manejarán los sistemas. Establecer estas convenciones facilita el trabajo de los desarrolladores a la hora de comunicar los bloques de un sistema y disminuye los posibles errores que se podrían originar al usar nombres fuera de los acordados en las variables que se usan.
 
 ### [](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos/909ed1cd275c2e41fd9553fa9bba56e02da49bb5#dominio)Dominio:
 
