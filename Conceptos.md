@@ -36,8 +36,4 @@ Es una forma que tienen los diseñadores de software para establecer convencione
 
 Un dominio es un conjunto de posibles valores para un campo. Cuando un campo pertenece a un dominio se dice que está restringido a él, ya que no puede tomar valores fuera de los establecidos.
 
-### [](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos/909ed1cd275c2e41fd9553fa9bba56e02da49bb5#dbms-1)DBMS:
-
-Un sistema manejador de bases de datos o DataBase Management System (DBMS) son aplicaciones cuya función es servir de interfaz entre la base de datos, el usuario y las distintas aplicaciones utilizadas.
-
 </div>
