@@ -13,6 +13,9 @@
     El archivo latest_books.html es una plantilla HTML que describe el diseño de la página.
 </p>
 
+**_Originalmente Django no poseía la capacidad de manejar constraints, sino solo validaciones a nivel de controlador. Un ticket fue abierto por los desarrolladores para añadir esta funcionalidad, y luego de alrededor de 9 años, la misma fue añadida en la versión 2.2 de Django (Abril 2019), por lo que en el presente manual se encomienda a los usuarios al uso de una versión superior_**
+
+
 
 ![MVC aplicado en Django](https://user-images.githubusercontent.com/12601431/72821277-add4c080-3c46-11ea-95c3-98ecb4a667f8.png)
 
