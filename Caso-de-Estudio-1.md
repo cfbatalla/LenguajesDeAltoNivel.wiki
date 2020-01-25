@@ -195,7 +195,7 @@ Incluimos el módulo 'conexion' donde se encuentran las credenciales de accceso 
 
 ### Controlador
 Para implementar las funciones del controlador usaremos el framework de JavaScript del lado del servidor: [express](https://expressjs.com/). 
-Express nos proveera de sus funciones como enrutador, al ayudarnos a fijar como el sistema responde a las peticiones del usuario desde la URI a algún método HTTP en particular (GET o POST). Al mismo tiempo, el controlador accede a los métodos del Modelo a través de usuariosModel.  Entonces, express va a renderizar las vistas y a pasar los datos al Modelo.
+Express nos proveerá de sus funciones como enrutador, al ayudarnos a fijar como el sistema responde a las peticiones del usuario desde la URI a algún método HTTP en particular (GET o POST). Al mismo tiempo, el controlador accede a los métodos del Modelo a través de usuariosModel.  Entonces, express va a renderizar las vistas y a pasar los datos al Modelo.
 Cada ruta puede tener una o varias funciones handler las cuales se ejecutarán cuando una determinada ruta sea tipeada o linkeada.
 
 ```js
@@ -229,6 +229,10 @@ router.post('/insertar', function (req, res, next) {
 
 module.exports = router;
 ```
+> RECOMENDACIÓN: Express se convirtió por mucho tiempo en el estandar de facto para implementar una aplicación web con node.js; al punto de formar [MEAN](https://platzi.com/blog/que-es-mean-full-stack-javascript/) y [MERN](https://platzi.com/blog/que-es-mern-stack-javascript/), stacks muy difundidos en las aplicaciones web full javascript.  Explore alternativas. Han surgido propuestas que amplian las funciones de Express como [Fastify](https://www.fastify.io/) o que dan prioridad al rendimiento como [Koa](https://koajs.com/) y [Restify](http://restify.com/).
+>
+
+
 
 ***
 
