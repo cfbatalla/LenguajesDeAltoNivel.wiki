@@ -21,9 +21,9 @@
 
 <tr>
 
-<td>Username:</td>
+<td>Precio</td>
 
-<td>Se restringe la longitud del input a 50 caracteres</td>
+<td>El precio de la reservación no puede ser menor a cero (0).</td>
 
 </tr>
 
