@@ -14,20 +14,21 @@ Un ciclo implica una serie de pasos que se construyen y se repiten. Esta serie d
 
  Toda la metodología inicia en el equipo de Developers. Los pasos en este departamento se reparten de la siguiente forma:
 
-_**1) Plan**_
+_**1) Planificación**_
 
-_**2) Create**_
+_**2) Crear**_
 
-_**3)Verify**_
+_**3)Verificación**_
 
-_**4)Package**_
+_**4)Empaquetado**_
 
 
  La segunda parte de la metodología DevOps sigue junto al equipo de Operations. Los pasos son los siguientes:
 
-_**5)Release**_
+_**5)Liberación o Despliegue**_
 
-_**6)Configure**_
+_**6)Configuración**_
 
-_**7)Monitor**_
+_**7)Monitoreo**_
 
+![DevOps](https://github.com/frpalmap/curly-potato/blob/master/DevOps.jpg)
