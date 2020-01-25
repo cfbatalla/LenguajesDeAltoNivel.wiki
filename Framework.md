@@ -5,7 +5,7 @@
 
 <p>Hace tiempo los programadores, al enfrentarse siempre a los mismos problemas, decidieron crear soluciones definidas ( podríamos llamar estándar), para ciertos problemas, ya que por ejemplo, siempre que se va a realizar una página web con autenticación, debía hacerse una página de login, por mencionar una. Así se crearon los frameworks, soluciones que possen componentes listos para usarse y que facilitan el trabajo cada vez que se construye un nuevo sitio, sin la necesidad de crear todo línea por línea.</p>
 
-### Cuadro Comparativo de los Frameworks más usados.
+### Cuadro Comparativo de los Frameworks Backend más usados.
 
 
 <section id="7">
