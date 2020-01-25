@@ -196,7 +196,7 @@ Incluimos el módulo 'conexion' donde se encuentran las credenciales de accceso 
 ### Controlador
 Para implementar las funciones del controlador usaremos el framework de JavaScript del lado del servidor: [express](https://expressjs.com/). 
 Express nos proveerá de sus funciones como enrutador, al ayudarnos a fijar como el sistema responde a las peticiones del usuario desde la URI a algún método HTTP en particular (GET o POST). Al mismo tiempo, el controlador accede a los métodos del Modelo a través de usuariosModel.  Entonces, express va a renderizar las vistas y a pasar los datos al Modelo.
-Cada ruta puede tener una o varias funciones handler las cuales se ejecutarán cuando una determinada ruta sea tipeada o linkeada.
+Cada ruta puede tener una o varias funciones handler las cuales se ejecutarán cuando una determinada ruta sea tipeada o linkeada. En el código de ejemplo se muestran las rutas '/' e '/insertar'.
 
 ```js
 const express = require('express');
@@ -229,19 +229,17 @@ router.post('/insertar', function (req, res, next) {
 
 module.exports = router;
 ```
-> RECOMENDACIÓN: Express se convirtió por mucho tiempo en el estandar de facto para implementar una aplicación web con node.js; al punto de formar [MEAN](https://platzi.com/blog/que-es-mean-full-stack-javascript/) y [MERN](https://platzi.com/blog/que-es-mern-stack-javascript/), stacks muy difundidos en las aplicaciones web full javascript.  Explore alternativas. Han surgido propuestas que amplian las funciones de Express como [Fastify](https://www.fastify.io/) o que dan prioridad al rendimiento como [Koa](https://koajs.com/) y [Restify](http://restify.com/).
+> RECOMENDACIÓN: Express se convirtió por mucho tiempo en el estandard de facto para implementar una aplicación web con node.js; al punto de formar [MEAN](https://platzi.com/blog/que-es-mean-full-stack-javascript/) y [MERN](https://platzi.com/blog/que-es-mern-stack-javascript/), stacks muy difundidos en las aplicaciones web full javascript.  Explore alternativas. Han surgido propuestas que amplian las funciones de Express como [Fastify](https://www.fastify.io/) o que dan prioridad al rendimiento como [Koa](https://koajs.com/) y [Restify](http://restify.com/).
 >
-
-
-
 ***
 
 ### Vista
-
+Las vistas fueron creadas con [EJS Embedded JavaScript templating](https://ejs.co/). EJS permite ejecutar el código del servidor y acceder a sus variables desde html, usando " <% " como etiqueta de inicio y " %> " como etiqueta final, las variables pasadas como parámetros de render pueden accederse usando <%=nombre_de_la_var%>.
+Entonces, tenemos la primera vista index.ejs como página raiz e insertar.ejs para agregar un usuario, que es el ejemplo que mostramos aqui.
 ```html
 <%- include("../header"); %>
 <div class="col-12">
-    <h1>Agregar usuario</h1>
+    <h1>Insertar usuario</h1>
     <form method="post" action="/usuarios/insertar">
         <div class="form-group">
             <label for="nombre">Nombre</label>
@@ -254,7 +252,7 @@ module.exports = router;
                 name="lastname">
         </div>
         <div class="form-group">
-            <button class="btn btn-success">Guardar</button>
+            <button class="btn btn-success">Insertar</button>
             &nbsp;<a href="/usuarios" class="btn btn-primary">Volver</a>
         </div>
     </form>
