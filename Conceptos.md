@@ -5,10 +5,6 @@
 
 Este patrón consiste en dos partes; un servidor y múltiples clientes. El componente del servidor proporcionará servicios a múltiples componentes del cliente. Los clientes solicitan servicios del servidor y el servidor proporciona servicios relevantes a esos clientes. Además, el servidor sigue escuchando las solicitudes de los clientes.
 
-### [](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos/909ed1cd275c2e41fd9553fa9bba56e02da49bb5#paradigma-modelo-vista-controlador)Paradigma Modelo-Vista-Controlador
-
-Paradigma de diseño/programación que consiste en la separación en tres estructuras principales, una que maneja los datos (modelo), una que maneja como/cuales datos se verán (vista) y otra que se encarga de gestionar las peticiones entre toda el entorno (controlador). Puede verse ampliado [aquí](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos/MVC)
-
 ### [](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos/909ed1cd275c2e41fd9553fa9bba56e02da49bb5#backend)Backend
 
 es la parte que se conecta con la base de datos y el servidor que utiliza dicho sitio web, esto es invisible para el usuario y allí decimos que funciona del lado del servidor.
