@@ -41,6 +41,8 @@ Se debe desarrollar un sistema de registro académico, cuyos usuarios, según el
 
 </section>
 
+***
+
 ### Modelo
 El Modelo es donde toda la lógica del negocio se ejecuta.  La manera de asegurarse que esta se respete, es ejecutandola desde la parte más medular del Modelo, la Base de Datos.  En este Caso de Estudio estamos implementando tres formas distintas de seguir la lógica del negocio en Postgresql: definición de las restricciones en la creacióm de tablas (constraint), triggers y dominios.
 
@@ -189,6 +191,8 @@ Incluimos el módulo 'conexion' donde se encuentran las credenciales de accceso 
 
 </section>
 
+***
+
 ### Controlador
 Para implementar las funciones del controlador usaremos el framework de JavaScript del lado del servidor: [express](https://expressjs.com/). 
 Express nos proveera de sus funciones como enrutador, al ayudarnos a fijar como el sistema responde a las peticiones del usuario desde la URI a algún método HTTP en particular (GET o POST). Al mismo tiempo, el controlador accede a los métodos del Modelo a través de usuariosModel.  Entonces, express va a renderizar las vistas y a pasar los datos al Modelo.
@@ -225,6 +229,9 @@ router.post('/insertar', function (req, res, next) {
 
 module.exports = router;
 ```
+
+***
+
 ### Vista
 
 ```html
