@@ -57,4 +57,34 @@ en la documentación de Django ejemplifican el uso de constraints, las cuales es
 
 La convención estándar allí es usar `from django.db import models` y referirse a las constraints como `models.<Foo>Constraint`
 
+En el código original, no existe una validación a través de la base de datos, por ser anterior a python 2.2, como se muestra
+
+`from django.db import models
+
+from django.contrib.auth.models import User
+
+class TableEntry(models.Model):
+    title = models.CharField(max_length=50)
+
+class FoodEntry(models.Model):
+    title = models.CharField(max_length=100)
+    price = models.CharField(max_length=100)
+
+class ReservationEntry(models.Model):
+    name = models.CharField(max_length=50)
+    address = models.CharField(max_length=50)
+    phone = models.CharField(max_length=50)
+    time = models.CharField(max_length=50)
+
+    table = models.ForeignKey(TableEntry)
+    foodList = models.ManyToManyField(FoodEntry)`
+
+Donde la recomendación sería añadir lo siguiente
+
+`class Meta:
+    db_constraints = {
+        'price': 'check (price > 0)',
+    }`
+
+Añadiendo así una restricción real por base de datos que asegure la integridad de la data.
 </section>
