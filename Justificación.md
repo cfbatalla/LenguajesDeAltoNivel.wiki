@@ -5,5 +5,5 @@
 
 <p>La presente propuesta trata de realizar un acercamiento a un manual de diseño utilizando el paradigma [Modelo-Vista-Controlador](MVC), para el desarrollo de aplicaciones web, propuesta que permite crear una aplicación web con mayor efectividad y entendiendo el proceso a través del paradigma MVC y su interpretación o interpretaciones</p>
 
-![imagen](https://user-images.githubusercontent.com/12601431/72822522-9f87a400-3c48-11ea-81e2-1d142e816839.png)
+![imagen](https://github.com/frpalmap/curly-potato/blob/master/Manual%20MVC.png)
 
