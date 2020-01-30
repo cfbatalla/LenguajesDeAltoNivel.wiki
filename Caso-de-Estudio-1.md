@@ -87,8 +87,7 @@ validaCorreo() valida que la entrada cumpla la lógica de negocio.
 > RECOMENDACIÓN: El uso de triggers para esta función puede ralentizar el rendimiento del sistema cuando se hacen inserciones por lotes. Se recomienda su uso solo para tablas de administración del sistema y no tablas de usuario.
 >
 ######  Dominio:
-El dominio de datos se refiere al conjunto de valores que un elemento de datos puede acceder.  Estos valores estan definidos en el  [diccionario de datos](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#diccionario-de-datos)
-.  En nuestro caso de Estudio, vamos a crear un dominio que usaremos en la definición de la tabla tb_user. 
+El dominio de datos se refiere al conjunto de valores que un elemento de datos puede acceder.  Estos valores estan definidos en el [diccionario de datos](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#diccionario-de-datos).  En nuestro caso de Estudio, vamos a crear un dominio que usaremos en la definición de la tabla tb_user. 
 ```sql
  CREATE EXTENSION citext;
         CREATE DOMAIN dm_email AS citext
@@ -122,7 +121,7 @@ Luego, asignamos este dominio al campo de la tabla sujeto a validación.
  ,email **dm_email**
  );
 ```
-Hacemos una prueba final, con un query de inserción con datos que esten fuera del diccionario de datos.
+Hacemos una prueba final, con un query de inserción con datos que esten fuera del [diccionario de datos](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#diccionario-de-datos).
 ```sql
  INSERT INTO "db_lenguajesaltonivel_demo"."public"."tb_user" (
  deleted
@@ -160,7 +159,7 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER; 
 ```
 
-De esta forma, cerramos la inserción de valores a los definidos en la lógica de negocio y el diccionario de datos desde el Modelo en la Base de Datos.
+De esta forma, cerramos la inserción de valores a los definidos en la lógica de negocio y el [diccionario de datos](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#diccionario-de-datos) desde el Modelo en la Base de Datos.
 </section>
  
 > RECOMENDACIÓN: La consola de Postgresql es excelente, pero junto a [pgAdmin](https://www.pgadmin.org/)
