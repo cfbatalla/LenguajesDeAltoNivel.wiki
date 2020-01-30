@@ -87,7 +87,7 @@ validaCorreo() valida que la entrada cumpla la lógica de negocio.
 > RECOMENDACIÓN: El uso de triggers para esta función puede ralentizar el rendimiento del sistema cuando se hacen inserciones por lotes. Se recomienda su uso solo para tablas de administración del sistema y no tablas de usuario.
 >
 ######  Dominio:
-El dominio de datos se refiere al conjunto de valores que un elemento de datos puede acceder.  Estos valores estan definidos en el  [diccionario de datos](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos/909ed1cd275c2e41fd9553fa9bba56e02da49bb5#DD)
+El dominio de datos se refiere al conjunto de valores que un elemento de datos puede acceder.  Estos valores estan definidos en el  [diccionario de datos](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos/909ed1cd275c2e41fd9553fa9bba56e02da49bb5#dd)
 .  En nuestro caso de Estudio, vamos a crear un dominio que usaremos en la definición de la tabla tb_user. 
 ```sql
  CREATE EXTENSION citext;
