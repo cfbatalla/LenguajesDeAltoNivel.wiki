@@ -1,4 +1,4 @@
-[Principal](Home)=>[Autores](Autores)
+[Principal](Home)>[Autores](Autores)
 <section>
 
 ## Autores
