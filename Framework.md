@@ -1,4 +1,4 @@
-[Principal](Home)=>[Framework](Framework)
+[Principal](Home)>[Framework](Framework)
 > Un framework o marco de trabajo es un conjunto estandarizado de conceptos, prácticas y criterios para enfocar un tipo de problemática particular que sirve como referencia, para enfrentar y resolver nuevos problemas de índole similar.
 
 <p>En el caso del desarrollo de software, se habla de una estructura definida, compuesta de librerías que permiten agilizar o facilitar el proceso de desarrollo, proveyendo una estructura y metodología de trabajo bien definida.</p>
