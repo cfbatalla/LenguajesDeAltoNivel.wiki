@@ -1,4 +1,4 @@
-[Principal](Home)=>[Conceptos](Conceptos)
+[Principal](Home)>[Conceptos](Conceptos)
 <div class="markdown-body">
 
 ### Arquitectura Cliente-Servidor
