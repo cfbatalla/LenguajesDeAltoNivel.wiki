@@ -1,4 +1,4 @@
-[Principal](Home)=>[Ciclo DevOps](CicloDevOps)
+[Principal](Home)>[Ciclo DevOps](CicloDevOps)
 
 ##  DevOps
 La palabra DevOps se compone de las palabras: _**Development y Operations**_ lo que significa:  _**Desarrollo y Operaciones**_ esto hace referencia a una metodología para desarrollar software priorizando la fusión entre dos tipos de profesionales: Developers y profesionales de operaciones en el área IT (equipo de control de calidad (Quality Assurance) y Diseñadores UX/UI). por lo que se reducen los errores humanos y se asegura la creación de productos tecnológicos de calidad.
