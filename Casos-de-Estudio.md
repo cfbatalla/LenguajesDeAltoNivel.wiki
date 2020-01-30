@@ -1,4 +1,4 @@
-[Principal](Home)=>[Casos de Estudio](Casos-de-Estudio)
+[Principal](Home)>[Casos de Estudio](Casos-de-Estudio)
 
 ## En este Manual se plantean tres(03) casos de estudios, que serán resueltos utilizando como metodología el paradigma Modelo-Vista-Controlador(MVC)
 
