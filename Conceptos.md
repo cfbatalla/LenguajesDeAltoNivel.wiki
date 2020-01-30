@@ -37,4 +37,7 @@ Es una forma que tienen los diseñadores de software para establecer convencione
 
 Un dominio es un conjunto de posibles valores para un campo. Cuando un campo pertenece a un dominio se dice que está restringido a él, ya que no puede tomar valores fuera de los establecidos.
 
+### [](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos/909ed1cd275c2e41fd9553fa9bba56e02da49bb5#git)Git
+Git es un sistema de control de versiones descentralizado, creado por Linus Torvalds con la intención de tener un sistema confiable para llevar el control de versiones de desarrollo de software con una metodología que supere las limitaciones que presentaban los sistemas de control de versiones ya [existentes](https://github.com/cfbatalla/LenguajesDeAltoNivel/wiki/Conceptos#cvs)
+
 </div>
